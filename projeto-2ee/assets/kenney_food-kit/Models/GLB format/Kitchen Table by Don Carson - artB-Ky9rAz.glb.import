@@ -39,7 +39,55 @@ import_script/path=""
 materials/extract=0
 materials/extract_format=0
 materials/extract_path=""
-_subresources={}
+_subresources={
+"meshes": {
+"Kitchen Table by Don Carson - artB-Ky9rAz_mesh1408092273": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/Menu/Table.res",
+"save_to_file/path": "uid://bytkom3g68se8"
+},
+"Kitchen Table by Don Carson - artB-Ky9rAz_mesh1663536036": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/Menu/Pie.res",
+"save_to_file/path": "uid://dxlh13hjhf0a2"
+},
+"Kitchen Table by Don Carson - artB-Ky9rAz_mesh1888150007": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/Menu/Menu.res",
+"save_to_file/path": "uid://cfh8gtx6kc8jt"
+},
+"Kitchen Table by Don Carson - artB-Ky9rAz_mesh436849853": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/Menu/Oranges.res",
+"save_to_file/path": "uid://c8d1o1qa1b5or"
+},
+"Kitchen Table by Don Carson - artB-Ky9rAz_mesh758078441": {
+"generate/lightmap_uv": 0,
+"generate/lods": 0,
+"generate/shadow_meshes": 0,
+"lods/normal_merge_angle": 20.0,
+"save_to_file/enabled": true,
+"save_to_file/fallback_path": "res://assets/Menu/Roll.res",
+"save_to_file/path": "uid://c2pp04hvdtbb3"
+}
+}
+}
 gltf/naming_version=2
 gltf/embedded_image_handling=1
 gltf/texture_map_mode=1

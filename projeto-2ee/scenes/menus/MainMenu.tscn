@@ -14,25 +14,12 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_wlpbi")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=619772745]
-layout_mode = 0
-offset_right = 1298.0
-offset_bottom = 713.0
-color = Color(0.76862746, 0.8509804, 1, 1)
-
 [node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=859829626]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -91.0
-offset_top = -60.5
-offset_right = 91.0
-offset_bottom = 60.5
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 0
+offset_left = 650.0
+offset_top = 243.0
+offset_right = 832.0001
+offset_bottom = 414.00052
 
 [node name="Iniciar" type="Button" parent="HBoxContainer" unique_id=1358936829]
 layout_mode = 2
@@ -56,12 +43,47 @@ text = "Sair"
 
 [node name="Credits" parent="." unique_id=1864077177 instance=ExtResource("2_bqojv")]
 layout_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" parent="Credits" index="0" unique_id=1052255855]
+offset_left = 650.0
+offset_top = 200.0
+offset_right = 705.0
+offset_bottom = 240.0
+
+[node name="VBoxContainer2" parent="Credits" index="1" unique_id=1496119347]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 675.0
+offset_top = 243.0
+offset_right = 804.0
+offset_bottom = 350.0
+grow_horizontal = 1
+grow_vertical = 1
 
 [node name="Opcoes" parent="." unique_id=1886759945 instance=ExtResource("3_tyyoy")]
 layout_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" parent="Opcoes" index="0" unique_id=328343496]
+offset_left = 650.0
+offset_top = 200.0
+offset_right = 705.0
+offset_bottom = 240.0
 
 [node name="Recordes" parent="." unique_id=988872835 instance=ExtResource("4_p0il0")]
 layout_mode = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="VBoxContainer" parent="Recordes" index="0" unique_id=298897762]
+offset_left = 650.0
+offset_top = 200.0
+offset_right = 705.0
+offset_bottom = 240.0
 
 [connection signal="pressed" from="HBoxContainer/Iniciar" to="." method="_on_iniciar_pressed"]
 [connection signal="pressed" from="HBoxContainer/Opções" to="." method="_on_opções_pressed"]
