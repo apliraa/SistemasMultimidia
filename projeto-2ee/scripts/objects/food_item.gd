@@ -1,9 +1,18 @@
 class_name FoodItem
 extends StaticBody3D
 
-@export var item_name: String = "Tomate"
+@export var food_type: String = ""
 @export var is_cut: bool = false
 @export var is_cooked: bool = false
+
+func get_state_string() -> String:
+	if is_cut and is_cooked:
+		return "cut_cooked"
+	if is_cooked:
+		return "cooked"
+	if is_cut:
+		return "cut"
+	return "raw"
 
 func interact(player: CharacterBody3D) -> void:
 	if player.held_item == null:
@@ -13,7 +22,6 @@ func set_held(held: bool) -> void:
 	var col = get_node_or_null("CollisionShape3D")
 	if col:
 		col.set_deferred("disabled", held)
-	# Ao ser segurado, remove da camada de colisão para não colidir com o próprio jogador nem tampar o raycast
 	collision_layer = 0 if held else 1
 	collision_mask = 0 if held else 1
 

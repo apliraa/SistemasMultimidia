@@ -2,9 +2,10 @@ class_name GameManager
 extends Node
 
 @export var customer_scene: PackedScene = preload("res://scenes/actors/customer.tscn")
+@export var recipe_manager: RecipeManager
 @export var spawn_interval: float = 10.0
 @export var spawn_offset_z: float = 10.0
-@export var food_order_list: Array[String] = ["normal", "cortada", "cozida"]
+@export var dish_order_list: Array[String] = []
 
 const MAX_PER_COLUMN: int = 5
 
@@ -51,9 +52,15 @@ func spawn_customer() -> void:
 	var spawn_pos = Vector3(target_pos.x, target_pos.y, target_pos.z - spawn_offset_z)
 
 	var customer: Customer = customer_scene.instantiate()
-	var dish = food_order_list[current_order_index]
-	current_order_index = (current_order_index + 1) % food_order_list.size()
-	customer.dish_type = dish
+	var dish: String = ""
+	if not dish_order_list.is_empty():
+		dish = dish_order_list[current_order_index]
+		current_order_index = (current_order_index + 1) % dish_order_list.size()
+	customer.set_dish_name(dish)
+
+	var manager := _get_recipe_manager()
+	if manager:
+		customer.order_requested.connect(manager._on_customer_order_requested)
 
 	column_queues[column].append(customer)
 	customer_to_column[customer] = column
@@ -63,7 +70,7 @@ func spawn_customer() -> void:
 	customer.global_position = spawn_pos
 	customer.move_to(target_pos)
 
-	customer.served.connect(_on_customer_served.bind(customer))
+	customer.served.connect(_on_customer_served)
 	customer.tree_exiting.connect(_on_customer_exiting.bind(customer))
 
 func _remove_customer(customer: Customer) -> void:
@@ -90,3 +97,13 @@ func _on_customer_served(customer: Customer) -> void:
 
 func _on_customer_exiting(customer: Customer) -> void:
 	_remove_customer(customer)
+
+func _get_recipe_manager() -> RecipeManager:
+	if recipe_manager:
+		return recipe_manager
+	return get_parent().get_node_or_null("RecipeManager")
+
+func end_game(player_name: String = "") -> void:
+	var manager := _get_recipe_manager()
+	var final_score: int = manager.score if manager else 0
+	Record_Manager.register_score(player_name, final_score)

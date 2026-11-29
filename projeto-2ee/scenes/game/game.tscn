@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://cxpan001" path="res://scenes/objects/pan_counter.tscn" id="4_pan"]
 [ext_resource type="PackedScene" uid="uid://cxcounter001" path="res://scenes/objects/counter.tscn" id="5_counter"]
 [ext_resource type="Script" uid="uid://1youi3erboot" path="res://scripts/game_manager.gd" id="6_gm"]
+[ext_resource type="PackedScene" uid="uid://cxpausemenu01" path="res://scenes/menus/pause_menu.tscn" id="7_pause"]
+[ext_resource type="PackedScene" uid="uid://cxrecipemgr01" path="res://scenes/menus/recipe_manager.tscn" id="8_recipe"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_k41lo"]
 
@@ -68,3 +70,9 @@ transform = Transform3D(1, 0, 0, 0, 0.35928565, 0.9332277, 0, -0.9332277, 0.3592
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=320856450]
 transform = Transform3D(1, 0, 0, 0, -0.6527805, 0.75754714, 0, -0.75754714, -0.6527805, 0, 14.975109, -12.364706)
+
+[node name="RecipeManager" parent="." instance=ExtResource("8_recipe")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("7_pause")]
+process_mode = 3
+visible = false
