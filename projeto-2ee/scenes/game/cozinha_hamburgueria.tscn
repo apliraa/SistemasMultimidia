@@ -1,51 +1,52 @@
 [gd_scene format=3 uid="uid://ymvyeq3cvxg2"]
 
-[ext_resource type="Material" uid="uid://bxwlo3ncsm85j" path="res://assets/assets-cenário/Tiles074_1K-JPG/Tiles074_1K-JPG.tres" id="1_r3fl7"]
-[ext_resource type="Script" uid="uid://1youi3erboot" path="res://scripts/game_manager.gd" id="1_wbpfb"]
-[ext_resource type="Material" path="res://assets/texturas/Wallpaper002A_1K-JPG/Wallpaper002A_1K-JPG.tres" id="2_i5arm"]
-[ext_resource type="PackedScene" uid="uid://dyl8pogwn65ti" path="res://assets/assets-cenário/caixa_registradora.glb" id="7_caixa"]
-[ext_resource type="PackedScene" uid="uid://rjxc8tb3775i" path="res://assets/assets-cenário/balcao_entrega.glb" id="13_balcao"]
-[ext_resource type="PackedScene" uid="uid://dfsd2m3i3hnop" path="res://assets/assets-cenário/balcao_lateral.glb" id="16_lateral"]
-[ext_resource type="PackedScene" uid="uid://c0dm4w61qlrqv" path="res://assets/assets-personagens/ClienteBone.glb" id="19_bone"]
-[ext_resource type="PackedScene" uid="uid://dgq10d5kl7d63" path="res://assets/assets-personagens/ClienteMulher.glb" id="20_mulher"]
-[ext_resource type="PackedScene" uid="uid://d138g6kpycya6" path="res://assets/assets-personagens/ClienteSenhor.glb" id="21_senhor"]
-[ext_resource type="PackedScene" uid="uid://bswih5xtgshir" path="res://assets/assets-cenário/bancada_ingrediente.glb" id="22_bancada_ing"]
-[ext_resource type="PackedScene" uid="uid://c8v710brbcdoj" path="res://assets/assets-cenário/bancada_proteinas.glb" id="23_bancada_prot"]
-[ext_resource type="PackedScene" uid="uid://bruavkc3bwx0a" path="res://scenes/actors/player.tscn" id="40_cg8n3"]
-[ext_resource type="PackedScene" uid="uid://cxrecipemgr01" path="res://scenes/menus/recipe_manager.tscn" id="46_2khiq"]
-[ext_resource type="PackedScene" uid="uid://cxpausemenu01" path="res://scenes/menus/pause_menu.tscn" id="47_llu5y"]
-[ext_resource type="PackedScene" uid="uid://cqa6xfb4cnt8q" path="res://assets/assets-cenário/cozinha/balcao_montagem.glb" id="coz_balcao_montagem"]
-[ext_resource type="PackedScene" uid="uid://bygqitmvurdlp" path="res://assets/assets-cenário/cozinha/lixeira.glb" id="coz_lixeira"]
-[ext_resource type="PackedScene" uid="uid://egr7k8hgsj5c" path="res://assets/assets-cenário/cozinha/pia.glb" id="coz_pia"]
-[ext_resource type="PackedScene" uid="uid://dfyf63y547t0f" path="res://assets/assets-cenário/cozinha/tapete_1.glb" id="coz_tapete_1"]
-[ext_resource type="PackedScene" uid="uid://dp5wmti1kbwnl" path="res://assets/assets-cenário/cozinha/tapete_2.glb" id="coz_tapete_2"]
-[ext_resource type="PackedScene" uid="uid://diyin3vwmjk1h" path="res://assets/assets-cenário/hamburgueria/bandeja_bacon.glb" id="hb_bandeja_bacon"]
-[ext_resource type="PackedScene" uid="uid://c5jjrukfssjmq" path="res://assets/assets-cenário/hamburgueria/bandeja_carne.glb" id="hb_bandeja_carne"]
-[ext_resource type="PackedScene" uid="uid://bpkt1ou5a5a7h" path="res://assets/assets-cenário/hamburgueria/caixa_alface.glb" id="hb_caixa_alface"]
-[ext_resource type="PackedScene" uid="uid://ctecmmvn5vh7j" path="res://assets/assets-cenário/hamburgueria/caixa_pao.glb" id="hb_caixa_pao"]
-[ext_resource type="PackedScene" uid="uid://cpywtmqca14bq" path="res://assets/assets-cenário/hamburgueria/caixa_picles.glb" id="hb_caixa_picles"]
-[ext_resource type="PackedScene" uid="uid://dodowdc8772ea" path="res://assets/assets-cenário/hamburgueria/caixa_tomate.glb" id="hb_caixa_tomate"]
-[ext_resource type="PackedScene" uid="uid://crip257ggnqqb" path="res://assets/assets-cenário/hamburgueria/cesta_ovos.glb" id="hb_cesta_ovos"]
-[ext_resource type="PackedScene" uid="uid://bjms3jjwo1yhb" path="res://assets/assets-cenário/hamburgueria/chapa.glb" id="hb_chapa"]
-[ext_resource type="PackedScene" uid="uid://msjeym1c2rf3" path="res://assets/assets-cenário/hamburgueria/espaco_montagem.glb" id="hb_espaco_montagem"]
-[ext_resource type="PackedScene" uid="uid://f82qfss2ep24" path="res://assets/assets-cenário/hamburgueria/fogao_frigideiras.glb" id="hb_fogao_frigideiras"]
-[ext_resource type="PackedScene" uid="uid://b5ribor0oixtd" path="res://assets/assets-cenário/hamburgueria/pilha_pratos.glb" id="hb_pilha_pratos"]
-[ext_resource type="PackedScene" uid="uid://b1mh2mhe3b145" path="res://assets/assets-cenário/hamburgueria/placa_alface.glb" id="hb_placa_alface"]
-[ext_resource type="PackedScene" uid="uid://5v3h2wcwf2sc" path="res://assets/assets-cenário/hamburgueria/placa_bacon.glb" id="hb_placa_bacon"]
-[ext_resource type="PackedScene" uid="uid://baaplpysbqt6f" path="res://assets/assets-cenário/hamburgueria/placa_carne.glb" id="hb_placa_carne"]
-[ext_resource type="PackedScene" uid="uid://q7vqgufjwrkx" path="res://assets/assets-cenário/hamburgueria/placa_corte.glb" id="hb_placa_corte"]
-[ext_resource type="PackedScene" uid="uid://6ryx11hxm8o7" path="res://assets/assets-cenário/hamburgueria/placa_frigideira.glb" id="hb_placa_frigideira"]
-[ext_resource type="PackedScene" uid="uid://cqxdft1sifgqn" path="res://assets/assets-cenário/hamburgueria/placa_hamburguer.glb" id="hb_placa_hamburguer"]
-[ext_resource type="PackedScene" uid="uid://da54b8yyq7vqu" path="res://assets/assets-cenário/hamburgueria/placa_montagem.glb" id="hb_placa_montagem"]
-[ext_resource type="PackedScene" uid="uid://cao6eod2lucs8" path="res://assets/assets-cenário/hamburgueria/placa_ovo.glb" id="hb_placa_ovo"]
-[ext_resource type="PackedScene" uid="uid://dqvlhqtxp50si" path="res://assets/assets-cenário/hamburgueria/placa_pao.glb" id="hb_placa_pao"]
-[ext_resource type="PackedScene" uid="uid://8ahl2ophysrv" path="res://assets/assets-cenário/hamburgueria/placa_picles.glb" id="hb_placa_picles"]
-[ext_resource type="PackedScene" uid="uid://dtcxxi7jp73dd" path="res://assets/assets-cenário/hamburgueria/placa_pratos.glb" id="hb_placa_pratos"]
-[ext_resource type="PackedScene" uid="uid://2ckcqs4pstu1" path="res://assets/assets-cenário/hamburgueria/placa_tomate.glb" id="hb_placa_tomate"]
-[ext_resource type="PackedScene" uid="uid://dbo1runer8m7n" path="res://assets/assets-cenário/hamburgueria/tabua_corte.glb" id="hb_tabua_corte"]
-[ext_resource type="PackedScene" uid="uid://lhsgda0crt0w" path="res://assets/assets-cenário/hamburgueria/itens/faca.glb" id="it_faca"]
-[ext_resource type="PackedScene" uid="uid://dmlct1v03u415" path="res://assets/assets-cenário/hamburgueria/itens/frigideira.glb" id="it_frigideira"]
-[ext_resource type="PackedScene" path="res://scenes/parque.tscn" id="parque"]
+[ext_resource type="Script" uid="uid://1youi3erboot" path="res://scripts/game_manager.gd" id="1_e3l66"]
+[ext_resource type="PackedScene" path="res://scenes/parque.tscn" id="2_rujum"]
+[ext_resource type="Material" uid="uid://bxwlo3ncsm85j" path="res://assets/assets-cenário/Tiles074_1K-JPG/Tiles074_1K-JPG.tres" id="3_x5sk3"]
+[ext_resource type="Material" path="res://assets/texturas/Wallpaper002A_1K-JPG/Wallpaper002A_1K-JPG.tres" id="4_xautm"]
+[ext_resource type="PackedScene" uid="uid://rjxc8tb3775i" path="res://assets/assets-cenário/balcao_entrega.glb" id="5_ujsb0"]
+[ext_resource type="PackedScene" uid="uid://dyl8pogwn65ti" path="res://assets/assets-cenário/caixa_registradora.glb" id="6_82wjl"]
+[ext_resource type="PackedScene" uid="uid://bjms3jjwo1yhb" path="res://assets/assets-cenário/hamburgueria/chapa.glb" id="7_utbcn"]
+[ext_resource type="PackedScene" uid="uid://cqxdft1sifgqn" path="res://assets/assets-cenário/hamburgueria/placa_hamburguer.glb" id="8_k27ww"]
+[ext_resource type="PackedScene" uid="uid://dfyf63y547t0f" path="res://assets/assets-cenário/cozinha/tapete_1.glb" id="9_qnapd"]
+[ext_resource type="PackedScene" uid="uid://egr7k8hgsj5c" path="res://assets/assets-cenário/cozinha/pia.glb" id="10_slp0i"]
+[ext_resource type="PackedScene" uid="uid://dp5wmti1kbwnl" path="res://assets/assets-cenário/cozinha/tapete_2.glb" id="11_rvs42"]
+[ext_resource type="PackedScene" uid="uid://b5ribor0oixtd" path="res://assets/assets-cenário/hamburgueria/pilha_pratos.glb" id="12_xgjsh"]
+[ext_resource type="PackedScene" uid="uid://dtcxxi7jp73dd" path="res://assets/assets-cenário/hamburgueria/placa_pratos.glb" id="13_yo2m4"]
+[ext_resource type="PackedScene" uid="uid://ctecmmvn5vh7j" path="res://assets/assets-cenário/hamburgueria/caixa_pao.glb" id="14_2q1cb"]
+[ext_resource type="PackedScene" uid="uid://dqvlhqtxp50si" path="res://assets/assets-cenário/hamburgueria/placa_pao.glb" id="15_2t7sg"]
+[ext_resource type="PackedScene" uid="uid://bygqitmvurdlp" path="res://assets/assets-cenário/cozinha/lixeira.glb" id="16_hmotn"]
+[ext_resource type="PackedScene" uid="uid://cqa6xfb4cnt8q" path="res://assets/assets-cenário/cozinha/balcao_montagem.glb" id="17_18cmq"]
+[ext_resource type="PackedScene" uid="uid://dbo1runer8m7n" path="res://assets/assets-cenário/hamburgueria/tabua_corte.glb" id="18_n6dlm"]
+[ext_resource type="PackedScene" uid="uid://q7vqgufjwrkx" path="res://assets/assets-cenário/hamburgueria/placa_corte.glb" id="19_c6dgh"]
+[ext_resource type="PackedScene" uid="uid://msjeym1c2rf3" path="res://assets/assets-cenário/hamburgueria/espaco_montagem.glb" id="20_s3qml"]
+[ext_resource type="PackedScene" uid="uid://da54b8yyq7vqu" path="res://assets/assets-cenário/hamburgueria/placa_montagem.glb" id="21_rkqin"]
+[ext_resource type="PackedScene" uid="uid://dfsd2m3i3hnop" path="res://assets/assets-cenário/balcao_lateral.glb" id="22_vrpss"]
+[ext_resource type="PackedScene" uid="uid://dodowdc8772ea" path="res://assets/assets-cenário/hamburgueria/caixa_tomate.glb" id="23_qsq6p"]
+[ext_resource type="PackedScene" uid="uid://2ckcqs4pstu1" path="res://assets/assets-cenário/hamburgueria/placa_tomate.glb" id="24_8ecah"]
+[ext_resource type="PackedScene" uid="uid://bpkt1ou5a5a7h" path="res://assets/assets-cenário/hamburgueria/caixa_alface.glb" id="25_v78li"]
+[ext_resource type="PackedScene" uid="uid://b1mh2mhe3b145" path="res://assets/assets-cenário/hamburgueria/placa_alface.glb" id="26_uljof"]
+[ext_resource type="PackedScene" uid="uid://cpywtmqca14bq" path="res://assets/assets-cenário/hamburgueria/caixa_picles.glb" id="27_a73c2"]
+[ext_resource type="PackedScene" uid="uid://8ahl2ophysrv" path="res://assets/assets-cenário/hamburgueria/placa_picles.glb" id="28_o485q"]
+[ext_resource type="PackedScene" uid="uid://f82qfss2ep24" path="res://assets/assets-cenário/hamburgueria/fogao_frigideiras.glb" id="29_6s7ma"]
+[ext_resource type="PackedScene" uid="uid://dmlct1v03u415" path="res://assets/assets-cenário/hamburgueria/itens/frigideira.glb" id="30_5pmg0"]
+[ext_resource type="PackedScene" uid="uid://6ryx11hxm8o7" path="res://assets/assets-cenário/hamburgueria/placa_frigideira.glb" id="31_5kodi"]
+[ext_resource type="PackedScene" uid="uid://c8v710brbcdoj" path="res://assets/assets-cenário/bancada_proteinas.glb" id="32_u813b"]
+[ext_resource type="PackedScene" uid="uid://crip257ggnqqb" path="res://assets/assets-cenário/hamburgueria/cesta_ovos.glb" id="33_es1km"]
+[ext_resource type="PackedScene" uid="uid://cao6eod2lucs8" path="res://assets/assets-cenário/hamburgueria/placa_ovo.glb" id="34_xb46j"]
+[ext_resource type="PackedScene" uid="uid://diyin3vwmjk1h" path="res://assets/assets-cenário/hamburgueria/bandeja_bacon.glb" id="35_vyvro"]
+[ext_resource type="PackedScene" uid="uid://5v3h2wcwf2sc" path="res://assets/assets-cenário/hamburgueria/placa_bacon.glb" id="36_3cbck"]
+[ext_resource type="PackedScene" uid="uid://c5jjrukfssjmq" path="res://assets/assets-cenário/hamburgueria/bandeja_carne.glb" id="37_v1t3f"]
+[ext_resource type="PackedScene" uid="uid://baaplpysbqt6f" path="res://assets/assets-cenário/hamburgueria/placa_carne.glb" id="38_nnb34"]
+[ext_resource type="PackedScene" uid="uid://bswih5xtgshir" path="res://assets/assets-cenário/bancada_ingrediente.glb" id="39_1q56o"]
+[ext_resource type="PackedScene" uid="uid://lhsgda0crt0w" path="res://assets/assets-cenário/hamburgueria/itens/faca.glb" id="40_4406l"]
+[ext_resource type="PackedScene" uid="uid://bruavkc3bwx0a" path="res://scenes/actors/player.tscn" id="41_voaqx"]
+[ext_resource type="PackedScene" uid="uid://dgq10d5kl7d63" path="res://assets/assets-personagens/ClienteMulher.glb" id="42_qrk8e"]
+[ext_resource type="PackedScene" uid="uid://c0dm4w61qlrqv" path="res://assets/assets-personagens/ClienteBone.glb" id="43_u3che"]
+[ext_resource type="PackedScene" uid="uid://d138g6kpycya6" path="res://assets/assets-personagens/ClienteSenhor.glb" id="44_v0idr"]
+[ext_resource type="PackedScene" uid="uid://cxrecipemgr01" path="res://scenes/menus/recipe_manager.tscn" id="45_x0u2r"]
+[ext_resource type="PackedScene" uid="uid://cxpausemenu01" path="res://scenes/menus/pause_menu.tscn" id="46_m3bol"]
+[ext_resource type="PackedScene" uid="uid://bjjomcimsctyk" path="res://scenes/menus/FatosPeriodicos.tscn" id="47_20au6"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_balcao"]
 size = Vector3(13.19, 1, 0.82)
@@ -80,16 +81,16 @@ size = Vector3(2.48, 1, 0.82)
 [node name="CozinhaHamburgueria" type="Node3D" unique_id=1100610386]
 
 [node name="GameManager" type="Node" parent="." unique_id=601839122 node_paths=PackedStringArray("recipe_manager")]
-script = ExtResource("1_wbpfb")
+script = ExtResource("1_e3l66")
 recipe_manager = NodePath("../RecipeManager")
 
-[node name="Parque" parent="." unique_id=321339895 instance=ExtResource("parque")]
+[node name="Parque" parent="." unique_id=321339895 instance=ExtResource("2_rujum")]
 
 [node name="Box" type="CSGBox3D" parent="." unique_id=965690618]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.384799, -0.48630238, 7.0843744)
 use_collision = true
 size = Vector3(15, 0.5, 15)
-material = ExtResource("1_r3fl7")
+material = ExtResource("3_x5sk3")
 
 [node name="CorteFrente" type="CSGBox3D" parent="Box" unique_id=138968358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.3356)
@@ -100,7 +101,7 @@ size = Vector3(16, 4, 6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.486717, 0.5, 7.105047)
 use_collision = true
 size = Vector3(1, 3, 15)
-material = ExtResource("2_i5arm")
+material = ExtResource("4_xautm")
 
 [node name="CorteFrente" type="CSGBox3D" parent="Box_02" unique_id=1884109029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.315)
@@ -111,13 +112,13 @@ size = Vector3(16, 4, 6)
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 9.269615, 0.8818488, 0.024972916)
 use_collision = true
 size = Vector3(1, 2.2363024, 15)
-material = ExtResource("2_i5arm")
+material = ExtResource("4_xautm")
 
 [node name="Box_03" type="CSGBox3D" parent="." unique_id=514478768]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3710556, 0.5, 7.0212193)
 use_collision = true
 size = Vector3(1, 3, 15)
-material = ExtResource("2_i5arm")
+material = ExtResource("4_xautm")
 
 [node name="CorteFrente" type="CSGBox3D" parent="Box_03" unique_id=2104895856]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.3988)
@@ -133,7 +134,7 @@ fov = 60.0
 transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 9.4, 8, 7)
 shadow_enabled = true
 
-[node name="balcao de entrega" parent="." unique_id=154130761 instance=ExtResource("13_balcao")]
+[node name="balcao de entrega" parent="." unique_id=154130761 instance=ExtResource("5_ujsb0")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.429, -0.236, 9)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="balcao de entrega" unique_id=1165441855]
@@ -142,7 +143,7 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.429, -0.236, 9)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_balcao")
 
-[node name="caixa registradora" parent="." unique_id=279362206 instance=ExtResource("7_caixa")]
+[node name="caixa registradora" parent="." unique_id=279362206 instance=ExtResource("6_82wjl")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.3, -0.236, 10.11)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="caixa registradora" unique_id=897923640]
@@ -218,7 +219,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.65)
 
 [node name="Cozinha" type="Node3D" parent="." unique_id=1726024074]
 
-[node name="chapa" parent="Cozinha" unique_id=1672814199 instance=ExtResource("hb_chapa")]
+[node name="chapa" parent="Cozinha" unique_id=1672814199 instance=ExtResource("7_utbcn")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.59, -0.236, 5.6)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/chapa" unique_id=482395467]
@@ -227,13 +228,13 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.59, -0.236, 5.6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_chapa")
 
-[node name="placa_hamburguer" parent="Cozinha" unique_id=188598035 instance=ExtResource("hb_placa_hamburguer")]
+[node name="placa_hamburguer" parent="Cozinha" unique_id=188598035 instance=ExtResource("8_k27ww")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 15.62, 0.714, 6.4)
 
-[node name="tapete_fogao" parent="Cozinha" unique_id=198295206 instance=ExtResource("coz_tapete_1")]
+[node name="tapete_fogao" parent="Cozinha" unique_id=198295206 instance=ExtResource("9_qnapd")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 14.45, -0.236, 2.4)
 
-[node name="pia" parent="Cozinha" unique_id=1616448615 instance=ExtResource("coz_pia")]
+[node name="pia" parent="Cozinha" unique_id=1616448615 instance=ExtResource("10_slp0i")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.73, -0.236, 7.7)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/pia" unique_id=2115654259]
@@ -242,22 +243,22 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.73, -0.236, 7.7)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.455, 0)
 shape = SubResource("BoxShape3D_pia")
 
-[node name="tapete_proteinas" parent="Cozinha" unique_id=1210705709 instance=ExtResource("coz_tapete_2")]
+[node name="tapete_proteinas" parent="Cozinha" unique_id=1210705709 instance=ExtResource("11_rvs42")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.45, -0.236, 6.7)
 
-[node name="pilha_pratos" parent="Cozinha" unique_id=959248312 instance=ExtResource("hb_pilha_pratos")]
+[node name="pilha_pratos" parent="Cozinha" unique_id=959248312 instance=ExtResource("12_xgjsh")]
 transform = Transform3D(0, 0, -1.2, 0, 1.2, 0, 1.2, 0, 0, 3.3, 0.764, 2.84)
 
-[node name="placa_pratos" parent="Cozinha" unique_id=77740228 instance=ExtResource("hb_placa_pratos")]
+[node name="placa_pratos" parent="Cozinha" unique_id=77740228 instance=ExtResource("13_yo2m4")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 3.2, 0.764, 2.25)
 
-[node name="caixa_pao" parent="Cozinha" unique_id=1961816196 instance=ExtResource("hb_caixa_pao")]
+[node name="caixa_pao" parent="Cozinha" unique_id=1961816196 instance=ExtResource("14_2q1cb")]
 transform = Transform3D(0, 0, -1.2, 0, 1.2, 0, 1.2, 0, 0, 3.3, 0.764, 3.96)
 
-[node name="placa_pao" parent="Cozinha" unique_id=331811546 instance=ExtResource("hb_placa_pao")]
+[node name="placa_pao" parent="Cozinha" unique_id=331811546 instance=ExtResource("15_2t7sg")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 3.2, 0.764, 3.34)
 
-[node name="lixeira" parent="Cozinha" unique_id=331249168 instance=ExtResource("coz_lixeira")]
+[node name="lixeira" parent="Cozinha" unique_id=331249168 instance=ExtResource("16_hmotn")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.2, -0.236, 1.6)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/lixeira" unique_id=874785887]
@@ -266,7 +267,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.2, -0.236, 1.6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.285, 0)
 shape = SubResource("BoxShape3D_lixeira")
 
-[node name="balcao_montagem" parent="Cozinha" unique_id=2029406252 instance=ExtResource("coz_balcao_montagem")]
+[node name="balcao_montagem" parent="Cozinha" unique_id=2029406252 instance=ExtResource("17_18cmq")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.429, -0.236, 4.6)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/balcao_montagem" unique_id=1782383372]
@@ -275,25 +276,25 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.429, -0.236, 4.6)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
 shape = SubResource("BoxShape3D_montagem")
 
-[node name="tabua_corte" parent="Cozinha" unique_id=1127958604 instance=ExtResource("hb_tabua_corte")]
+[node name="tabua_corte" parent="Cozinha" unique_id=1127958604 instance=ExtResource("18_n6dlm")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 11.6, 0.477, 4.4)
 
-[node name="placa_corte" parent="Cozinha" unique_id=998900758 instance=ExtResource("hb_placa_corte")]
+[node name="placa_corte" parent="Cozinha" unique_id=998900758 instance=ExtResource("19_c6dgh")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 12.3, 0.477, 4.35)
 
-[node name="espaco_montagem1" parent="Cozinha" unique_id=394523562 instance=ExtResource("hb_espaco_montagem")]
+[node name="espaco_montagem1" parent="Cozinha" unique_id=394523562 instance=ExtResource("20_s3qml")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 9.6, 0.477, 4.4)
 
-[node name="placa_montagem1" parent="Cozinha" unique_id=1841871068 instance=ExtResource("hb_placa_montagem")]
+[node name="placa_montagem1" parent="Cozinha" unique_id=1841871068 instance=ExtResource("21_rkqin")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 10.25, 0.477, 4.35)
 
-[node name="espaco_montagem2" parent="Cozinha" unique_id=1458654269 instance=ExtResource("hb_espaco_montagem")]
+[node name="espaco_montagem2" parent="Cozinha" unique_id=1458654269 instance=ExtResource("20_s3qml")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 7.6, 0.477, 4.4)
 
-[node name="placa_montagem2" parent="Cozinha" unique_id=923315039 instance=ExtResource("hb_placa_montagem")]
+[node name="placa_montagem2" parent="Cozinha" unique_id=923315039 instance=ExtResource("21_rkqin")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 8.25, 0.477, 4.35)
 
-[node name="bancada1" parent="Cozinha" unique_id=1530787584 instance=ExtResource("16_lateral")]
+[node name="bancada1" parent="Cozinha" unique_id=1530787584 instance=ExtResource("22_vrpss")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.2, -0.236, 0.935)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/bancada1" unique_id=723445012]
@@ -302,7 +303,7 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.2, -0.236, 0.935)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_lateral")
 
-[node name="bancada2" parent="Cozinha" unique_id=1463241938 instance=ExtResource("16_lateral")]
+[node name="bancada2" parent="Cozinha" unique_id=1463241938 instance=ExtResource("22_vrpss")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.429, -0.236, 0.935)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/bancada2" unique_id=1367877724]
@@ -311,7 +312,7 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.429, -0.236, 0.935)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_lateral")
 
-[node name="bancada3" parent="Cozinha" unique_id=991367962 instance=ExtResource("16_lateral")]
+[node name="bancada3" parent="Cozinha" unique_id=991367962 instance=ExtResource("22_vrpss")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.66, -0.236, 0.935)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/bancada3" unique_id=1281296245]
@@ -320,25 +321,25 @@ transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.66, -0.236, 0.935)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_lateral")
 
-[node name="caixa_tomate" parent="Cozinha" unique_id=1223060922 instance=ExtResource("hb_caixa_tomate")]
+[node name="caixa_tomate" parent="Cozinha" unique_id=1223060922 instance=ExtResource("23_qsq6p")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 12.05, 0.764, 1)
 
-[node name="placa_tomate" parent="Cozinha" unique_id=1644221428 instance=ExtResource("hb_placa_tomate")]
+[node name="placa_tomate" parent="Cozinha" unique_id=1644221428 instance=ExtResource("24_8ecah")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 12.85, 0.764, 1.2)
 
-[node name="caixa_alface" parent="Cozinha" unique_id=171628174 instance=ExtResource("hb_caixa_alface")]
+[node name="caixa_alface" parent="Cozinha" unique_id=171628174 instance=ExtResource("25_v78li")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 9.279, 0.764, 1)
 
-[node name="placa_alface" parent="Cozinha" unique_id=1220086056 instance=ExtResource("hb_placa_alface")]
+[node name="placa_alface" parent="Cozinha" unique_id=1220086056 instance=ExtResource("26_uljof")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 10.079, 0.764, 1.2)
 
-[node name="caixa_picles" parent="Cozinha" unique_id=1863242473 instance=ExtResource("hb_caixa_picles")]
+[node name="caixa_picles" parent="Cozinha" unique_id=1863242473 instance=ExtResource("27_a73c2")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 6.51, 0.764, 1)
 
-[node name="placa_picles" parent="Cozinha" unique_id=1676004164 instance=ExtResource("hb_placa_picles")]
+[node name="placa_picles" parent="Cozinha" unique_id=1676004164 instance=ExtResource("28_o485q")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 7.31, 0.764, 1.2)
 
-[node name="fogao" parent="Cozinha" unique_id=1350435758 instance=ExtResource("hb_fogao_frigideiras")]
+[node name="fogao" parent="Cozinha" unique_id=1350435758 instance=ExtResource("29_6s7ma")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.59, -0.236, 2.4)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/fogao" unique_id=1360838294]
@@ -347,16 +348,16 @@ transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.59, -0.236, 2.4)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_fogao")
 
-[node name="frigideira1" parent="Cozinha" unique_id=795930633 instance=ExtResource("it_frigideira")]
+[node name="frigideira1" parent="Cozinha" unique_id=795930633 instance=ExtResource("30_5pmg0")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.62, 0.754, 2.82)
 
-[node name="frigideira2" parent="Cozinha" unique_id=1231923505 instance=ExtResource("it_frigideira")]
+[node name="frigideira2" parent="Cozinha" unique_id=1231923505 instance=ExtResource("30_5pmg0")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.62, 0.754, 1.98)
 
-[node name="placa_frigideira" parent="Cozinha" unique_id=1697250302 instance=ExtResource("hb_placa_frigideira")]
+[node name="placa_frigideira" parent="Cozinha" unique_id=1697250302 instance=ExtResource("31_5kodi")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 15.65, 0.734, 3.12)
 
-[node name="bancada_fria" parent="Cozinha" unique_id=2010878974 instance=ExtResource("23_bancada_prot")]
+[node name="bancada_fria" parent="Cozinha" unique_id=2010878974 instance=ExtResource("32_u813b")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.281, -0.236, 6.7)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/bancada_fria" unique_id=695302439]
@@ -365,25 +366,25 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.281, -0.236, 6.7)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_proteinas")
 
-[node name="cesta_ovos" parent="Cozinha" unique_id=204849223 instance=ExtResource("hb_cesta_ovos")]
+[node name="cesta_ovos" parent="Cozinha" unique_id=204849223 instance=ExtResource("33_es1km")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.42, 0.764, 7.95)
 
-[node name="placa_ovo" parent="Cozinha" unique_id=781932407 instance=ExtResource("hb_placa_ovo")]
+[node name="placa_ovo" parent="Cozinha" unique_id=781932407 instance=ExtResource("34_xb46j")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 3.2, 0.764, 7.53)
 
-[node name="bandeja_bacon" parent="Cozinha" unique_id=750061445 instance=ExtResource("hb_bandeja_bacon")]
+[node name="bandeja_bacon" parent="Cozinha" unique_id=750061445 instance=ExtResource("35_vyvro")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.42, 0.764, 6.75)
 
-[node name="placa_bacon" parent="Cozinha" unique_id=1057506373 instance=ExtResource("hb_placa_bacon")]
+[node name="placa_bacon" parent="Cozinha" unique_id=1057506373 instance=ExtResource("36_3cbck")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 3.2, 0.764, 6.33)
 
-[node name="bandeja_carne" parent="Cozinha" unique_id=811269761 instance=ExtResource("hb_bandeja_carne")]
+[node name="bandeja_carne" parent="Cozinha" unique_id=811269761 instance=ExtResource("37_v1t3f")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.42, 0.764, 5.55)
 
-[node name="placa_carne" parent="Cozinha" unique_id=3959943 instance=ExtResource("hb_placa_carne")]
+[node name="placa_carne" parent="Cozinha" unique_id=3959943 instance=ExtResource("38_nnb34")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 3.2, 0.764, 5.13)
 
-[node name="bancada_pao_pratos" parent="Cozinha" unique_id=313230408 instance=ExtResource("22_bancada_ing")]
+[node name="bancada_pao_pratos" parent="Cozinha" unique_id=313230408 instance=ExtResource("39_1q56o")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.281, -0.236, 3.3)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/bancada_pao_pratos" unique_id=351523363]
@@ -392,7 +393,7 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.281, -0.236, 3.3)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_ingrediente")
 
-[node name="faca" parent="Cozinha" unique_id=1993181964 instance=ExtResource("it_faca")]
+[node name="faca" parent="Cozinha" unique_id=1993181964 instance=ExtResource("40_4406l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.6, 0.513, 4.3)
 
 [node name="Estacoes" type="Node3D" parent="." unique_id=167186683]
@@ -445,24 +446,24 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, 5.55)
 
 [node name="Personagens" type="Node3D" parent="." unique_id=1567544911]
 
-[node name="Player" parent="Personagens" unique_id=633876420 instance=ExtResource("40_cg8n3")]
+[node name="Player" parent="Personagens" unique_id=633876420 instance=ExtResource("41_voaqx")]
 
-[node name="Fila1_Cliente1" parent="Personagens" unique_id=1695964470 instance=ExtResource("20_mulher")]
+[node name="Fila1_Cliente1" parent="Personagens" unique_id=1695964470 instance=ExtResource("42_qrk8e")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.43, -0.236, 9.95)
 
-[node name="Fila1_Cliente2" parent="Personagens" unique_id=792705030 instance=ExtResource("19_bone")]
+[node name="Fila1_Cliente2" parent="Personagens" unique_id=792705030 instance=ExtResource("43_u3che")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.43, -0.236, 10.85)
 
-[node name="Fila2_Cliente1" parent="Personagens" unique_id=1219832225 instance=ExtResource("21_senhor")]
+[node name="Fila2_Cliente1" parent="Personagens" unique_id=1219832225 instance=ExtResource("44_v0idr")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.43, -0.236, 9.95)
 
-[node name="Fila2_Cliente2" parent="Personagens" unique_id=1341297338 instance=ExtResource("20_mulher")]
+[node name="Fila2_Cliente2" parent="Personagens" unique_id=1341297338 instance=ExtResource("42_qrk8e")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.43, -0.236, 10.85)
 
-[node name="Fila2_Cliente3" parent="Personagens" unique_id=247695482 instance=ExtResource("19_bone")]
+[node name="Fila2_Cliente3" parent="Personagens" unique_id=247695482 instance=ExtResource("43_u3che")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.43, -0.236, 11.75)
 
-[node name="Fila3_Cliente1" parent="Personagens" unique_id=956340732 instance=ExtResource("21_senhor")]
+[node name="Fila3_Cliente1" parent="Personagens" unique_id=956340732 instance=ExtResource("44_v0idr")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.43, -0.236, 9.95)
 
 [node name="PontosItem" type="Node3D" parent="." unique_id=1913286356]
@@ -491,6 +492,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.59, 0.756, 5.6)
 [node name="Chapa3" type="Marker3D" parent="PontosItem" unique_id=154978257]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.59, 0.756, 5.1)
 
-[node name="RecipeManager" parent="." unique_id=2108324399 instance=ExtResource("46_2khiq")]
+[node name="RecipeManager" parent="." unique_id=2108324399 instance=ExtResource("45_x0u2r")]
 
-[node name="PauseMenu" parent="." unique_id=1645614584 instance=ExtResource("47_llu5y")]
+[node name="PauseMenu" parent="." unique_id=1645614584 instance=ExtResource("46_m3bol")]
+
+[node name="FatosPeriodicos" parent="." unique_id=1422829117 instance=ExtResource("47_20au6")]

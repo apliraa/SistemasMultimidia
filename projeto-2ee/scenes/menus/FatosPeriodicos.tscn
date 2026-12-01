@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bjjomcimsctyk"]
+
+[ext_resource type="Script" uid="uid://bul7n1t0ynfmu" path="res://scripts/menus/panel_container.gd" id="1_5pt3i"]
+
+[node name="FatosPeriodicos" type="Control" unique_id=1422829117]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1166175727]
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=292998303]
+custom_minimum_size = Vector2(400, 0)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = 176.0
+offset_right = 200.0003
+offset_bottom = 199.00244
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5pt3i")
+intervalo_entre_aparicoes = 60.0
+tempo_na_tela = 35.0
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer" unique_id=904080398]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 3
