@@ -11,8 +11,6 @@ var is_busy: bool = false
 
 #func _ready() -> void:
 
-
-
 func _physics_process(delta: float) -> void:
 	if is_busy:
 		return

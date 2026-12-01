@@ -6,7 +6,7 @@ func _ready() -> void:
 	$Recordes.hide()
 
 func _on_iniciar_pressed() -> void:
-	get_tree().change_scene_to_file("res://scenes/game/game.tscn")
+	get_tree().change_scene_to_file("res://scenes/game/cozinha_hamburgueria.tscn")
 
 func _on_opções_pressed() -> void:
 	$Opcoes.show()

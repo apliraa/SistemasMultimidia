@@ -1,17 +1,23 @@
 [gd_scene format=3 uid="uid://cw30yc3tvsqu8"]
 
 [ext_resource type="PackedScene" uid="uid://cg6jgxo4c0s1t" path="res://scenes/menus/MainMenu.tscn" id="1_2vj5r"]
-[ext_resource type="ArrayMesh" uid="uid://ceacdk26l6eb2" path="res://assets/Menu/Table.res" id="2_uyqt8"]
-[ext_resource type="ArrayMesh" uid="uid://353lysgvgiwn" path="res://assets/Menu/Menu.res" id="3_fiw4j"]
-[ext_resource type="ArrayMesh" uid="uid://cltmfd2f1hmyq" path="res://assets/Menu/Roll.res" id="4_n3la5"]
-[ext_resource type="ArrayMesh" uid="uid://ti5s63jjh4lk" path="res://assets/Menu/Pie.res" id="5_t34x7"]
-[ext_resource type="ArrayMesh" uid="uid://cwq1wrnf5pehv" path="res://assets/Menu/Oranges.res" id="6_i5k8v"]
+[ext_resource type="ArrayMesh" uid="uid://bytkom3g68se8" path="res://assets/Menu/Table.res" id="2_uyqt8"]
+[ext_resource type="ArrayMesh" uid="uid://cfh8gtx6kc8jt" path="res://assets/Menu/Menu.res" id="3_fiw4j"]
+[ext_resource type="ArrayMesh" uid="uid://c2pp04hvdtbb3" path="res://assets/Menu/Roll.res" id="4_n3la5"]
+[ext_resource type="ArrayMesh" uid="uid://dxlh13hjhf0a2" path="res://assets/Menu/Pie.res" id="5_t34x7"]
+[ext_resource type="ArrayMesh" uid="uid://c8d1o1qa1b5or" path="res://assets/Menu/Oranges.res" id="6_i5k8v"]
 
 [node name="Menu3d" type="Node3D" unique_id=1621031468]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2098920741]
 
 [node name="MainMenu" parent="CanvasLayer" unique_id=1308998345 instance=ExtResource("1_2vj5r")]
+
+[node name="Opções" parent="CanvasLayer/MainMenu/Opcoes" parent_id_path=PackedInt32Array(1308998345, 1886759945) index="1" unique_id=942540185]
+offset_left = 650.0
+offset_top = 243.0
+offset_right = 855.0059
+offset_bottom = 301.0
 
 [node name="Table" type="MeshInstance3D" parent="." unique_id=746441333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08475673, 0, -0.042220235)

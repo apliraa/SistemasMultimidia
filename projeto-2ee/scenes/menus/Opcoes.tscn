@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://psmci8spnksy"]
 
+[ext_resource type="Script" uid="uid://c1dch45pgqx3x" path="res://scripts/menus/opcoes.gd" id="1_tpmy2"]
+
 [node name="Opcoes" type="Control" unique_id=1886759945]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_tpmy2")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=328343496]
 layout_mode = 0
@@ -16,3 +19,36 @@ offset_bottom = 40.0
 [node name="Voltar" type="Button" parent="VBoxContainer" unique_id=1371118393]
 layout_mode = 2
 text = "Voltar"
+
+[node name="Opções" type="VBoxContainer" parent="." unique_id=942540185]
+layout_mode = 0
+offset_left = 38.0
+offset_top = 33.0
+offset_right = 78.0
+offset_bottom = 73.0
+
+[node name="Modo de Tela" type="Label" parent="Opções" unique_id=1080210649]
+layout_mode = 2
+text = "Modo de Tela"
+
+[node name="OptionButton" type="OptionButton" parent="Opções" unique_id=56319771]
+layout_mode = 2
+selected = 0
+item_count = 3
+popup/item_0/text = "Fullscreen"
+popup/item_0/id = 0
+popup/item_1/text = "Windowed"
+popup/item_1/id = 1
+popup/item_2/text = "Windowed Fullscreen"
+popup/item_2/id = 2
+
+[node name="Efeito CRT" type="Label" parent="Opções" unique_id=434443936]
+layout_mode = 2
+text = "Efeito CRT "
+
+[node name="CheckButton" type="CheckButton" parent="Opções" unique_id=107670353]
+layout_mode = 2
+text = "Ligar/Desligar"
+
+[connection signal="item_selected" from="Opções/OptionButton" to="." method="_on_window_mode_selected"]
+[connection signal="toggled" from="Opções/CheckButton" to="." method="_on_check_button_toggled"]
