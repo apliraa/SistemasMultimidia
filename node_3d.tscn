@@ -288,4 +288,13 @@ transform = Transform3D(1.5, 0, 0, 0, 1.2, 0, 0, 0, 1.5, 11.332278, -0.23630226,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.006368637, 0.10907147, 0.021362305)
 shape = SubResource("BoxShape3D_xvofd")
 
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(-1, 0, 0, 0, 0.6, 0.8, 0, 0.8, -0.6, 9.43, 11, -2.5)
+fov = 60.0
+current = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866, -0.354, 0.354, 0, 0.707, 0.707, -0.5, -0.612, 0.612, 9.4, 8, 7)
+shadow_enabled = true
+
 [editable path="cozinha do jogo"]
