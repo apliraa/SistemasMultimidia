@@ -447,6 +447,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, 5.55)
 [node name="Personagens" type="Node3D" parent="." unique_id=1567544911]
 
 [node name="Player" parent="Personagens" unique_id=633876420 instance=ExtResource("41_voaqx")]
+transform = Transform3D(-0.9997831, 0, -0.020828083, 0, 1, 0, 0.020828083, 0, -0.9997831, 9.6747465, 0, 2.5984268)
 
 [node name="Fila1_Cliente1" parent="Personagens" unique_id=1695964470 instance=ExtResource("42_qrk8e")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.43, -0.236, 9.95)
