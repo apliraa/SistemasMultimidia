@@ -195,11 +195,12 @@ exportar("poste")
 novo()
 for x in (-0.95, 0.95):
     cone(0.08, 0.08, 1.7, 0, "metal", 8, (x, 0))
-cubo((2.6, 0.16, 0.62), (0, 0, 1.75), "amarelo")
-cubo((2.46, 0.2, 0.5), (0, 0, 1.75), "vermelho")
-texto("LANCHONETE", 0.34, (0, -0.105, 1.75), "branco")
-texto("LANCHONETE", 0.34, (0, 0.105, 1.75), "branco", True)
-z = 2.06
+cubo((2.7, 0.16, 0.98), (0, 0, 1.75), "amarelo")
+cubo((2.56, 0.2, 0.84), (0, 0, 1.75), "vermelho")
+for y, atras in ((-0.105, False), (0.105, True)):
+    texto("LANCHONETE", 0.34, (0, y, 1.93), "branco", atras)
+    texto("COMUNITÁRIA", 0.34, (0, y, 1.56), "branco", atras)
+z = 2.24
 cone(0.5, 0.56, 0.16, z, "pao", 20)
 cone(0.62, 0.62, 0.07, z + 0.16, "alface", 11)
 cone(0.57, 0.57, 0.16, z + 0.23, "carne", 20)
