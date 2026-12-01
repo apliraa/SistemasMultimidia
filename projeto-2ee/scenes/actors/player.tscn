@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://bruavkc3bwx0a"]
 
 [ext_resource type="Script" uid="uid://dl1mf27j5jdpu" path="res://scripts/actors/player.gd" id="1_15tap"]
+[ext_resource type="PackedScene" uid="uid://ceekndkliwhi7" path="res://assets/assets-personagens/Chef.glb" id="2_ru62r"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_f6wxy"]
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_f6wxy"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_interact"]
 size = Vector3(1.4, 1.4, 1.6)
@@ -15,18 +14,18 @@ script = ExtResource("1_15tap")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1948324171]
 shape = SubResource("CapsuleShape3D_f6wxy")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=521431605]
-mesh = SubResource("CapsuleMesh_f6wxy")
-
-[node name="HoldPoint" type="Marker3D" parent="."]
+[node name="HoldPoint" type="Marker3D" parent="." unique_id=372124267]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -0.8)
 
-[node name="InteractionRay" type="RayCast3D" parent="."]
+[node name="InteractionRay" type="RayCast3D" parent="." unique_id=1498139175]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 target_position = Vector3(0, -0.4, -1.8)
 
-[node name="InteractionArea" type="Area3D" parent="."]
+[node name="InteractionArea" type="Area3D" parent="." unique_id=279985652]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, -0.9)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractionArea" unique_id=2005453820]
 shape = SubResource("BoxShape3D_interact")
+
+[node name="Chef2" parent="." unique_id=1864786499 instance=ExtResource("2_ru62r")]
+transform = Transform3D(-0.99672526, 0, 0.080862746, 0, 1, 0, -0.080862746, 0, -0.99672526, 0, -0.95229566, 0)
