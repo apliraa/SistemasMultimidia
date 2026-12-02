@@ -5,6 +5,7 @@ func _ready() -> void:
 	$Credits.hide()
 	$Opcoes.hide()
 	$Recordes.hide()
+	$Controles.hide()
 
 func _on_iniciar_pressed() -> void:
 	get_tree().change_scene_to_file("res://scenes/game/cozinha_hamburgueria.tscn")
@@ -31,5 +32,12 @@ func _on_voltar_pressed() -> void:
 	$Credits.hide()
 	$Opcoes.hide()
 	$Recordes.hide()
+	$Controles.hide()
 	$HBoxContainer.show()
 	$HBoxContainer/Iniciar.grab_focus()
+
+
+func _on_controles_pressed() -> void:
+	$Controles.show()
+	$HBoxContainer.hide()
+	$Controles/VBoxContainer/Voltar.grab_focus()

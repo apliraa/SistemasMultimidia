@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cxpausemenu01"]
 
-[ext_resource type="Script" path="res://scripts/menus/pause_menu.gd" id="1_pause"]
+[ext_resource type="Script" uid="uid://b2ikhm5dysouk" path="res://scripts/menus/pause_menu.gd" id="1_pause"]
 
-[node name="PauseMenu" type="Control"]
+[node name="PauseMenu" type="Control" unique_id=1524791609]
 process_mode = 3
 layout_mode = 3
 anchors_preset = 15
@@ -12,7 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pause")
 
-[node name="ColorRect" type="ColorRect" parent="."]
+[node name="ColorRect" type="ColorRect" parent="." unique_id=497641895]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -21,7 +21,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.87, 0.77, 0.62, 0.9)
 
-[node name="CenterContainer" type="CenterContainer" parent="."]
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=772325413]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -29,26 +29,26 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=1130832238]
 layout_mode = 2
 theme_override_constants/separation = 12
 
-[node name="Label" type="Label" parent="CenterContainer/VBoxContainer"]
+[node name="Label" type="Label" parent="CenterContainer/VBoxContainer" unique_id=248345344]
 layout_mode = 2
 theme_override_colors/font_color = Color(0.15, 0.1, 0.06, 1)
 theme_override_font_sizes/font_size = 36
 text = "Pause"
 horizontal_alignment = 1
 
-[node name="Retomar" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="Retomar" type="Button" parent="CenterContainer/VBoxContainer" unique_id=495600586]
 layout_mode = 2
 text = "Retomar"
 
-[node name="MainMenu" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="MainMenu" type="Button" parent="CenterContainer/VBoxContainer" unique_id=530819012]
 layout_mode = 2
 text = "Main Menu"
 
-[node name="Sair" type="Button" parent="CenterContainer/VBoxContainer"]
+[node name="Sair" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1721968438]
 layout_mode = 2
 text = "Sair"
 

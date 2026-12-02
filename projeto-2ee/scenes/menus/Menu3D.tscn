@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cw30yc3tvsqu8"]
 
 [ext_resource type="PackedScene" uid="uid://cg6jgxo4c0s1t" path="res://scenes/menus/MainMenu.tscn" id="1_2vj5r"]
+[ext_resource type="PackedScene" uid="uid://da8vvx8vp4y14" path="res://scenes/menus/Controles.tscn" id="2_fiw4j"]
 [ext_resource type="ArrayMesh" uid="uid://bytkom3g68se8" path="res://assets/Menu/Table.res" id="2_uyqt8"]
 [ext_resource type="ArrayMesh" uid="uid://cfh8gtx6kc8jt" path="res://assets/Menu/Menu.res" id="3_fiw4j"]
 [ext_resource type="ArrayMesh" uid="uid://c2pp04hvdtbb3" path="res://assets/Menu/Roll.res" id="4_n3la5"]
@@ -13,11 +14,25 @@
 
 [node name="MainMenu" parent="CanvasLayer" unique_id=1308998345 instance=ExtResource("1_2vj5r")]
 
+[node name="Controles" type="Button" parent="CanvasLayer/MainMenu/HBoxContainer" parent_id_path=PackedInt32Array(1308998345, 859829626) index="4" unique_id=740485026]
+layout_mode = 2
+text = "Controles"
+
 [node name="Opções" parent="CanvasLayer/MainMenu/Opcoes" parent_id_path=PackedInt32Array(1308998345, 1886759945) index="1" unique_id=942540185]
 offset_left = 650.0
 offset_top = 243.0
 offset_right = 855.0059
 offset_bottom = 301.0
+
+[node name="Recordes" parent="CanvasLayer/MainMenu" index="3" unique_id=988872835]
+script = null
+
+[node name="Controles" parent="CanvasLayer/MainMenu" unique_id=1675016503 instance=ExtResource("2_fiw4j")]
+layout_mode = 1
+
+[node name="VBoxContainer" parent="CanvasLayer/MainMenu/Controles" index="0" unique_id=648819986]
+offset_top = 200.0
+offset_bottom = 240.0
 
 [node name="Table" type="MeshInstance3D" parent="." unique_id=746441333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08475673, 0, -0.042220235)
@@ -46,7 +61,11 @@ fov = 66.7
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=384922094]
 transform = Transform3D(1, 0, 0, 0, 0.6023882, 0.7982033, 0, -0.7982033, 0.6023882, 0, 6.283447, 1.8687063)
 
+[connection signal="pressed" from="CanvasLayer/MainMenu/HBoxContainer/Controles" to="CanvasLayer/MainMenu" method="_on_controles_pressed"]
+[connection signal="pressed" from="CanvasLayer/MainMenu/Controles/VBoxContainer/Voltar" to="CanvasLayer/MainMenu" method="_on_voltar_pressed"]
+
 [editable path="CanvasLayer/MainMenu"]
 [editable path="CanvasLayer/MainMenu/Credits"]
 [editable path="CanvasLayer/MainMenu/Opcoes"]
 [editable path="CanvasLayer/MainMenu/Recordes"]
+[editable path="CanvasLayer/MainMenu/Controles"]

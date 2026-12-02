@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://da8vvx8vp4y14"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n4bx8"]
+line_spacing = 5.0
+font_color = Color(0, 0, 0, 1)
+stacked_outline_count = 1
+stacked_outline_0/size = 1
+
+[node name="Controles" type="Control" unique_id=1675016503]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=648819986]
+layout_mode = 0
+offset_left = 650.0
+offset_top = 243.0
+offset_right = 705.0
+offset_bottom = 283.0
+
+[node name="Voltar" type="Button" parent="VBoxContainer" unique_id=443114636]
+layout_mode = 2
+text = "Voltar"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1125528565]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 270.0
+offset_right = 864.0
+offset_bottom = 601.0
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer" unique_id=1495658259]
+custom_minimum_size = Vector2(20, 0)
+layout_mode = 2
+
+[node name="Créditos" type="Label" parent="MarginContainer/VBoxContainer2" unique_id=672591095]
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+text = "E / ✕ - Pegar um item / Largar item
+F / □ - Cortar na bancada
+WASD / Joystick Esquerdo - Mover
+
+Sanduíches sempre tem que ser servidos em cima de pratos!
+Vegetais sempre tem que ser cortados antes de colocar no sanduíche!
+Proteínas precisam ser assadas antes de colocar no sanduíche!"
+label_settings = SubResource("LabelSettings_n4bx8")
+vertical_alignment = 1
+autowrap_mode = 3
