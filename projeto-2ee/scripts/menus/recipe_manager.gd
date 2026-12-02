@@ -3,7 +3,7 @@ extends Control
 
 @export var order_duration: float = 30.0
 @export var slide_duration: float = 0.35
-@export var card_size: Vector2 = Vector2(220.0, 72.0)
+@export var card_size: Vector2 = Vector2(240.0, 88.0)
 
 @onready var orders_container: VBoxContainer = $VBoxContainer
 @onready var score_label: Label = $ScoreLabel
@@ -62,6 +62,7 @@ func _on_customer_order_requested(customer: Customer, dish_name: String) -> void
 
 	var label := Label.new()
 	label.text = "nada" if dish_name.is_empty() else dish_name
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.add_theme_color_override("font_color", Color(0.15, 0.1, 0.06, 1.0))
 
 	var bar := ProgressBar.new()
@@ -87,6 +88,7 @@ func _on_customer_order_requested(customer: Customer, dish_name: String) -> void
 	}
 
 	customer.served.connect(_on_customer_served)
+	customer.order_failed.connect(_on_customer_order_failed)
 	customer.tree_exiting.connect(_on_customer_finished.bind(customer))
 
 	var tween := create_tween().set_parallel(true)
@@ -99,6 +101,16 @@ func _on_customer_served(customer: Customer) -> void:
 		var remaining_time: float = maxf(data["time_left"], 0.0)
 		score += roundi(10.0 * remaining_time)
 		_update_score_label()
+	_remove_order(customer)
+
+func _on_customer_order_failed(customer: Customer) -> void:
+	if active_orders.has(customer):
+		var data: Dictionary = active_orders[customer]
+		data["time_left"] = 0.0
+		data["closing"] = true
+		var bar: ProgressBar = data["bar"]
+		if is_instance_valid(bar):
+			bar.value = 0.0
 	_remove_order(customer)
 
 func _on_customer_finished(customer: Customer) -> void:
