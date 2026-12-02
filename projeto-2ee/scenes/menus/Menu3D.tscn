@@ -8,6 +8,45 @@
 [ext_resource type="ArrayMesh" uid="uid://dxlh13hjhf0a2" path="res://assets/Menu/Pie.res" id="5_t34x7"]
 [ext_resource type="ArrayMesh" uid="uid://c8d1o1qa1b5or" path="res://assets/Menu/Oranges.res" id="6_i5k8v"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_title_panel"]
+content_margin_left = 18.0
+content_margin_top = 14.0
+content_margin_right = 18.0
+content_margin_bottom = 14.0
+bg_color = Color(0.32, 0.19, 0.09, 0.86)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 5
+border_color = Color(0.95, 0.78, 0.32, 0.95)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+shadow_color = Color(0.1, 0.05, 0.02, 0.55)
+shadow_size = 8
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="SystemFont" id="SystemFont_title"]
+font_names = PackedStringArray("Cooper Black", "Fredoka", "Trebuchet MS", "Arial Black", "Impact")
+font_weight = 800
+subpixel_positioning = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_title"]
+line_spacing = -4.0
+font = SubResource("SystemFont_title")
+font_size = 46
+font_color = Color(1, 0.94, 0.76, 1)
+outline_size = 8
+outline_color = Color(0.24, 0.13, 0.05, 1)
+shadow_size = 5
+shadow_color = Color(0.12, 0.06, 0.02, 0.8)
+shadow_offset = Vector2(3, 4)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_table"]
+albedo_color = Color(0.84, 0.84, 0.82, 1)
+roughness = 0.8
+
 [node name="Menu3d" type="Node3D" unique_id=1621031468]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2098920741]
@@ -18,24 +57,41 @@
 layout_mode = 2
 text = "Controles"
 
-[node name="Opções" parent="CanvasLayer/MainMenu/Opcoes" parent_id_path=PackedInt32Array(1308998345, 1886759945) index="1" unique_id=942540185]
-offset_left = 650.0
-offset_top = 243.0
-offset_right = 855.0059
-offset_bottom = 301.0
+[node name="Credits" parent="CanvasLayer/MainMenu" index="1" unique_id=1864077177]
+offset_left = 10.0
+offset_right = 10.0
+
+[node name="Opcoes" parent="CanvasLayer/MainMenu" index="2" unique_id=1886759945]
+offset_left = 10.0
+offset_right = 10.0
 
 [node name="Recordes" parent="CanvasLayer/MainMenu" index="3" unique_id=988872835]
-script = null
+offset_left = 8.0
+offset_right = 8.0
 
 [node name="Controles" parent="CanvasLayer/MainMenu" unique_id=1675016503 instance=ExtResource("2_fiw4j")]
 layout_mode = 1
 
-[node name="VBoxContainer" parent="CanvasLayer/MainMenu/Controles" index="0" unique_id=648819986]
-offset_top = 200.0
-offset_bottom = 240.0
+[node name="TitlePanel" type="PanelContainer" parent="CanvasLayer" unique_id=1742910384]
+offset_left = 297.0
+offset_top = 159.0
+offset_right = 547.0
+offset_bottom = 329.0
+rotation = -0.04363323
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_title_panel")
+
+[node name="TitleLabel" type="Label" parent="CanvasLayer/TitlePanel" unique_id=1742910385]
+layout_mode = 2
+text = "Prato
+Cheio!"
+label_settings = SubResource("LabelSettings_title")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Table" type="MeshInstance3D" parent="." unique_id=746441333]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08475673, 0, -0.042220235)
+material_override = SubResource("StandardMaterial3D_table")
 mesh = ExtResource("2_uyqt8")
 
 [node name="Menu" type="MeshInstance3D" parent="." unique_id=1263908671]

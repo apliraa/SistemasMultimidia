@@ -2,9 +2,8 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_n4bx8"]
 line_spacing = 5.0
-font_color = Color(0, 0, 0, 1)
-stacked_outline_count = 1
-stacked_outline_0/size = 1
+font_size = 14
+font_color = Color(0.2, 0.12, 0.06, 1)
 
 [node name="Controles" type="Control" unique_id=1675016503]
 layout_mode = 3
@@ -16,10 +15,10 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=648819986]
 layout_mode = 0
-offset_left = 650.0
-offset_top = 243.0
-offset_right = 705.0
-offset_bottom = 283.0
+offset_left = 573.0
+offset_top = 113.0
+offset_right = 663.0
+offset_bottom = 151.0
 
 [node name="Voltar" type="Button" parent="VBoxContainer" unique_id=443114636]
 layout_mode = 2
@@ -27,10 +26,10 @@ text = "Voltar"
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1125528565]
 layout_mode = 0
-offset_left = 600.0
-offset_top = 270.0
-offset_right = 864.0
-offset_bottom = 601.0
+offset_left = 583.0
+offset_top = 161.0
+offset_right = 853.0
+offset_bottom = 518.0
 
 [node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer" unique_id=1495658259]
 custom_minimum_size = Vector2(20, 0)

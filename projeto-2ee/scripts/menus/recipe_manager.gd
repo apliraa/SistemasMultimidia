@@ -4,10 +4,12 @@ extends Control
 const STAR_ICON_SCRIPT := preload("res://scripts/menus/star_icon.gd")
 const MAX_STARS: int = 5
 const STAR_RECOVERY_POINTS: int = 100
+const CARD_COLOR_DEFAULT := Color(0.87, 0.77, 0.62, 0.92)
+const CARD_COLOR_MATCH := Color(0.96, 0.92, 0.58, 0.98)
 
 @export var order_duration: float = 105.0
 @export var slide_duration: float = 0.35
-@export var card_size: Vector2 = Vector2(240.0, 88.0)
+@export var card_size: Vector2 = Vector2(256.0, 112.0)
 
 @onready var orders_container: VBoxContainer = $VBoxContainer
 @onready var score_label: Label = $ScoreLabel
@@ -15,6 +17,7 @@ const STAR_RECOVERY_POINTS: int = 100
 
 var active_orders: Dictionary = {}
 var score: int = 0
+var completed_orders: int = 0
 var _star_nodes: Array[Control] = []
 var _player: Node = null
 var _fallback_stars: int = MAX_STARS
@@ -28,6 +31,7 @@ func _exit_tree() -> void:
 	SoundManager.set_timer_warning(false)
 
 func _process(delta: float) -> void:
+	var held_plate: Node3D = _get_held_plate()
 	var has_urgent_order := false
 	for customer in active_orders.keys():
 		if not is_instance_valid(customer):
@@ -42,6 +46,12 @@ func _process(delta: float) -> void:
 		var bar: ProgressBar = data["bar"]
 		bar.value = maxf(data["time_left"], 0.0)
 
+		var is_match: bool = held_plate != null and customer.is_correct_food(held_plate)
+		customer.set_highlighted(is_match)
+		var card: ColorRect = data["card"]
+		if is_instance_valid(card):
+			card.color = CARD_COLOR_MATCH if is_match else CARD_COLOR_DEFAULT
+
 		if data["time_left"] <= 0.0:
 			data["closing"] = true
 			_remove_order(customer)
@@ -50,6 +60,14 @@ func _process(delta: float) -> void:
 			has_urgent_order = true
 
 	SoundManager.set_timer_warning(has_urgent_order)
+
+func _get_held_plate() -> Node3D:
+	var player := _get_player()
+	if player and "held_item" in player and is_instance_valid(player.held_item):
+		var item: Node3D = player.held_item
+		if item.has_method("is_plate") and item.is_plate():
+			return item
+	return null
 
 func _on_customer_order_requested(customer: Customer, dish_name: String) -> void:
 	if active_orders.has(customer):
@@ -61,26 +79,68 @@ func _on_customer_order_requested(customer: Customer, dish_name: String) -> void
 
 	var card := ColorRect.new()
 	card.size = card_size
-	card.color = Color(0.87, 0.77, 0.62, 0.92)
+	card.color = CARD_COLOR_DEFAULT
 	card.position = Vector2(-card_size.x - 24.0, 0.0)
 	card.modulate.a = 0.0
 	card.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
+	var accent := ColorRect.new()
+	accent.color = customer.order_color
+	accent.set_anchors_preset(Control.PRESET_LEFT_WIDE)
+	accent.offset_right = 8.0
+	accent.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(accent)
+
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 10)
+	margin.add_theme_constant_override("margin_left", 16)
 	margin.add_theme_constant_override("margin_right", 10)
-	margin.add_theme_constant_override("margin_top", 8)
+	margin.add_theme_constant_override("margin_top", 6)
 	margin.add_theme_constant_override("margin_bottom", 8)
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 
 	var content := VBoxContainer.new()
-	content.add_theme_constant_override("separation", 6)
+	content.add_theme_constant_override("separation", 4)
 	content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	if customer.order_number > 0:
+		var header := HBoxContainer.new()
+		header.add_theme_constant_override("separation", 8)
+		header.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+		var badge_panel := PanelContainer.new()
+		badge_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var badge_style := StyleBoxFlat.new()
+		badge_style.bg_color = customer.order_color
+		badge_style.set_corner_radius_all(4)
+		badge_style.content_margin_left = 6.0
+		badge_style.content_margin_right = 6.0
+		badge_style.content_margin_top = 1.0
+		badge_style.content_margin_bottom = 1.0
+		badge_panel.add_theme_stylebox_override("panel", badge_style)
+
+		var badge_label := Label.new()
+		badge_label.text = "#%d" % customer.order_number
+		badge_label.add_theme_font_size_override("font_size", 13)
+		badge_label.add_theme_color_override("font_color", Color.WHITE)
+		badge_panel.add_child(badge_label)
+		header.add_child(badge_panel)
+
+		if customer.queue_index >= 0:
+			var queue_label := Label.new()
+			queue_label.text = "Fila %d" % (customer.queue_index + 1)
+			queue_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			queue_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+			queue_label.add_theme_font_size_override("font_size", 13)
+			queue_label.add_theme_color_override("font_color", Color(0.25, 0.18, 0.12, 0.9))
+			header.add_child(queue_label)
+
+		content.add_child(header)
 
 	var label := Label.new()
 	label.text = "nada" if dish_name.is_empty() else dish_name
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", 13)
 	label.add_theme_color_override("font_color", Color(0.15, 0.1, 0.06, 1.0))
 
 	var bar := ProgressBar.new()
@@ -117,6 +177,7 @@ func _on_customer_order_requested(customer: Customer, dish_name: String) -> void
 
 func _on_customer_served(customer: Customer) -> void:
 	SoundManager.play_order_ready()
+	completed_orders += 1
 	if active_orders.has(customer):
 		var data: Dictionary = active_orders[customer]
 		var remaining_time: float = maxf(data["time_left"], 0.0)

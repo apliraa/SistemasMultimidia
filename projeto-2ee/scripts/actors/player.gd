@@ -3,21 +3,30 @@ extends CharacterBody3D
 const SPEED = 5.0
 const MAX_STARS = 5
 
+@export var walk_bob_height: float = 0.12
+@export var walk_bob_speed: float = 14.0
+
 signal stars_changed(current_stars: int, max_stars: int)
 
 @onready var hold_point: Marker3D = $HoldPoint
 @onready var interaction_ray: RayCast3D = $InteractionRay
 @onready var interaction_area: Area3D = $InteractionArea
+@onready var model: Node3D = get_node_or_null("Chef2")
 
 var held_item: Node3D = null
 var is_busy: bool = false
 var stars: int = MAX_STARS
+var _model_base_y: float = 0.0
+var _walk_bob_time: float = 0.0
 
 func _ready() -> void:
 	add_to_group("player")
+	if model:
+		_model_base_y = model.position.y
 
 func _physics_process(delta: float) -> void:
 	if is_busy:
+		_update_walk_bob(delta, false)
 		return
 
 	if not is_on_floor():
@@ -36,6 +45,18 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+	_update_walk_bob(delta, Vector2(velocity.x, velocity.z).length() > 0.1)
+
+func _update_walk_bob(delta: float, is_moving: bool) -> void:
+	if model == null:
+		return
+	if is_moving and not is_busy:
+		_walk_bob_time += delta * walk_bob_speed
+		model.position.y = _model_base_y + absf(sin(_walk_bob_time)) * walk_bob_height
+	else:
+		model.position.y = move_toward(model.position.y, _model_base_y, walk_bob_height * 10.0 * delta)
+		if is_equal_approx(model.position.y, _model_base_y):
+			_walk_bob_time = 0.0
 
 func _get_camera_relative_direction(input_dir: Vector2) -> Vector3:
 	var cam := get_viewport().get_camera_3d()

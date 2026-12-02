@@ -13,8 +13,10 @@ script = ExtResource("1_tpmy2")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=328343496]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 573.0
+offset_top = 113.0
+offset_right = 663.0
+offset_bottom = 151.0
 
 [node name="Voltar" type="Button" parent="VBoxContainer" unique_id=1371118393]
 layout_mode = 2
@@ -22,10 +24,11 @@ text = "Voltar"
 
 [node name="Opções" type="VBoxContainer" parent="." unique_id=942540185]
 layout_mode = 0
-offset_left = 38.0
-offset_top = 33.0
-offset_right = 78.0
-offset_bottom = 73.0
+offset_left = 593.0
+offset_top = 163.0
+offset_right = 843.0
+offset_bottom = 353.0
+theme_override_constants/separation = 8
 
 [node name="Modo de Tela" type="Label" parent="Opções" unique_id=1080210649]
 layout_mode = 2

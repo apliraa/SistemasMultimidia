@@ -54,11 +54,23 @@ layout_mode = 2
 placeholder_text = "Digite seu nome"
 max_length = 20
 
+[node name="SaveButton" type="Button" parent="Root/CenterContainer/VBoxContainer/StatsRow"]
+custom_minimum_size = Vector2(110, 42)
+layout_mode = 2
+text = "Salvar"
+
 [node name="ScoreLabel" type="Label" parent="Root/CenterContainer/VBoxContainer/StatsRow"]
 layout_mode = 2
 theme_override_colors/font_color = Color(1, 0.92, 0.78, 1)
 theme_override_font_sizes/font_size = 24
 text = "Score: 0"
+vertical_alignment = 1
+
+[node name="OrdersLabel" type="Label" parent="Root/CenterContainer/VBoxContainer/StatsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.78, 1)
+theme_override_font_sizes/font_size = 24
+text = "Pedidos: 0"
 vertical_alignment = 1
 
 [node name="TimeLabel" type="Label" parent="Root/CenterContainer/VBoxContainer/StatsRow"]
@@ -76,13 +88,16 @@ alignment = 1
 [node name="MenuButton" type="Button" parent="Root/CenterContainer/VBoxContainer/ButtonsRow"]
 custom_minimum_size = Vector2(160, 40)
 layout_mode = 2
+disabled = true
 text = "Menu Principal"
 
 [node name="RestartButton" type="Button" parent="Root/CenterContainer/VBoxContainer/ButtonsRow"]
 custom_minimum_size = Vector2(160, 40)
 layout_mode = 2
+disabled = true
 text = "Jogar Novamente"
 
 [connection signal="text_submitted" from="Root/CenterContainer/VBoxContainer/StatsRow/NameInput" to="." method="_on_name_input_text_submitted"]
+[connection signal="pressed" from="Root/CenterContainer/VBoxContainer/StatsRow/SaveButton" to="." method="_on_save_button_pressed"]
 [connection signal="pressed" from="Root/CenterContainer/VBoxContainer/ButtonsRow/MenuButton" to="." method="_on_menu_button_pressed"]
 [connection signal="pressed" from="Root/CenterContainer/VBoxContainer/ButtonsRow/RestartButton" to="." method="_on_restart_button_pressed"]

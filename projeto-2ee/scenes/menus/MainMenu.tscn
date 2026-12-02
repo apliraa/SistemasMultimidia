@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://q5ndvtstckl6" path="res://scenes/menus/Credits.tscn" id="2_bqojv"]
 [ext_resource type="PackedScene" uid="uid://psmci8spnksy" path="res://scenes/menus/Opcoes.tscn" id="3_tyyoy"]
 [ext_resource type="PackedScene" uid="uid://cprdedjua4do2" path="res://scenes/menus/Recordes.tscn" id="4_p0il0"]
+[ext_resource type="Theme" path="res://scenes/menus/book_menu_theme.tres" id="5_theme"]
 
 [node name="MainMenu" type="Control" unique_id=1308998345]
 layout_mode = 3
@@ -12,14 +13,16 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("5_theme")
 script = ExtResource("1_wlpbi")
 
 [node name="HBoxContainer" type="VBoxContainer" parent="." unique_id=859829626]
 layout_mode = 0
-offset_left = 650.0
-offset_top = 243.0
-offset_right = 832.0001
-offset_bottom = 414.00052
+offset_left = 613.0
+offset_top = 156.0
+offset_right = 823.0
+offset_bottom = 433.0
+theme_override_constants/separation = 10
 
 [node name="Iniciar" type="Button" parent="HBoxContainer" unique_id=1358936829]
 layout_mode = 2
@@ -46,10 +49,10 @@ layout_mode = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" parent="Credits" index="0" unique_id=1052255855]
-offset_left = 650.0
-offset_top = 200.0
-offset_right = 705.0
-offset_bottom = 240.0
+offset_left = 573.0
+offset_top = 113.0
+offset_right = 663.0
+offset_bottom = 151.0
 
 [node name="VBoxContainer2" parent="Credits" index="1" unique_id=1496119347]
 layout_mode = 0
@@ -58,10 +61,10 @@ anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 675.0
-offset_top = 243.0
-offset_right = 804.0
-offset_bottom = 350.0
+offset_left = 583.0
+offset_top = 163.0
+offset_right = 853.0
+offset_bottom = 333.0
 grow_horizontal = 1
 grow_vertical = 1
 
@@ -70,20 +73,20 @@ layout_mode = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" parent="Opcoes" index="0" unique_id=328343496]
-offset_left = 650.0
-offset_top = 200.0
-offset_right = 705.0
-offset_bottom = 240.0
+offset_left = 573.0
+offset_top = 113.0
+offset_right = 663.0
+offset_bottom = 151.0
 
 [node name="Recordes" parent="." unique_id=988872835 instance=ExtResource("4_p0il0")]
 layout_mode = 1
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" parent="Recordes" index="0" unique_id=298897762]
-offset_left = 650.0
+offset_left = 575.0
 offset_top = 200.0
-offset_right = 705.0
-offset_bottom = 240.0
+offset_right = 665.0
+offset_bottom = 238.0
 
 [connection signal="pressed" from="HBoxContainer/Iniciar" to="." method="_on_iniciar_pressed"]
 [connection signal="pressed" from="HBoxContainer/Opções" to="." method="_on_opções_pressed"]

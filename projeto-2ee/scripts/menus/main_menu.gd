@@ -1,5 +1,9 @@
 extends Control
+
+const BOOK_MENU_THEME := preload("res://scenes/menus/book_menu_theme.tres")
+
 func _ready() -> void:
+	theme = BOOK_MENU_THEME
 	SoundManager.play_menu_music()
 	$HBoxContainer/Iniciar.grab_focus()
 	$Credits.hide()

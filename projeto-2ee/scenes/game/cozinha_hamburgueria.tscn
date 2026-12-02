@@ -51,6 +51,7 @@
 [ext_resource type="Script" path="res://scripts/objects/counter.gd" id="52_counter"]
 [ext_resource type="Script" path="res://scripts/objects/delivery_counter.gd" id="53_delivery"]
 [ext_resource type="Script" path="res://scripts/objects/assembly_counter.gd" id="54_assembly"]
+[ext_resource type="Script" path="res://scripts/objects/trash_can.gd" id="55_trash"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_balcao"]
 size = Vector3(13.19, 1, 0.82)
@@ -334,6 +335,7 @@ transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 3.2, 0.764, 3.34)
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.2, -0.236, 1.6)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/lixeira" unique_id=874785887]
+script = ExtResource("55_trash")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cozinha/lixeira/StaticBody3D" unique_id=711294984]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.285, 0)

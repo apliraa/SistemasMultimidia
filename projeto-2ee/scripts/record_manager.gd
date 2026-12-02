@@ -8,7 +8,7 @@ func _ready() -> void:
 	records = SaveManager.load_records()
 	_sort_records()
 
-func register_score(player_name: String = "", score: int = 0, play_time: float = 0.0) -> void:
+func register_score(player_name: String = "", score: int = 0, play_time: float = 0.0, orders_count: int = 0) -> void:
 	var clean_name := player_name.strip_edges()
 	if clean_name.is_empty():
 		clean_name = "AAAAA"
@@ -16,7 +16,8 @@ func register_score(player_name: String = "", score: int = 0, play_time: float =
 	records.append({
 		"name": clean_name,
 		"score": score,
-		"time": play_time
+		"time": play_time,
+		"orders": orders_count
 	})
 	_sort_records()
 	SaveManager.save_records(records)

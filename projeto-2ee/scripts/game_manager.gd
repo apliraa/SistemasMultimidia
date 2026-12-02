@@ -78,6 +78,14 @@ var spot_base_positions: Array[Vector3] = [
 
 const FIRST_SPAWN_DELAY: float = 5.0
 const GAME_OVER_SCENE: PackedScene = preload("res://scenes/menus/game_over.tscn")
+const ORDER_COLORS := [
+	Color(0.18, 0.56, 0.96, 1.0), # Azul
+	Color(0.95, 0.48, 0.14, 1.0), # Laranja
+	Color(0.62, 0.32, 0.92, 1.0), # Roxo
+	Color(0.12, 0.74, 0.62, 1.0), # Verde-água
+	Color(0.92, 0.24, 0.56, 1.0), # Magenta
+	Color(0.92, 0.76, 0.14, 1.0), # Dourado
+]
 
 var spawn_timer: float = 0.0
 var _has_spawned_first: bool = false
@@ -87,6 +95,7 @@ var current_order_index: int = 0
 var current_difficulty: String = "facil"
 var _model_bag: Array[int] = []
 var _last_model_index: int = -1
+var _next_order_number: int = 1
 
 func _ready() -> void:
 	SoundManager.play_gameplay_music()
@@ -139,13 +148,17 @@ func trigger_game_over() -> void:
 	var game_over := GAME_OVER_SCENE.instantiate()
 	get_parent().add_child(game_over)
 	if game_over.has_method("setup"):
-		game_over.setup(_get_current_score(), elapsed_time)
+		game_over.setup(_get_current_score(), elapsed_time, _get_completed_orders())
 
 	get_tree().paused = true
 
 func _get_current_score() -> int:
 	var manager := _get_recipe_manager()
 	return manager.score if manager else 0
+
+func _get_completed_orders() -> int:
+	var manager := _get_recipe_manager()
+	return manager.completed_orders if manager else 0
 
 func _update_difficulty() -> void:
 	var score := _get_current_score()
@@ -221,6 +234,10 @@ func spawn_customer() -> void:
 		var bounds := _get_filling_bounds()
 		dish = DishRecipes.generate_random_sandwich(bounds.x, bounds.y)
 	customer.set_dish_name(dish)
+	var order_num := _next_order_number
+	_next_order_number += 1
+	var order_color: Color = ORDER_COLORS[(order_num - 1) % ORDER_COLORS.size()]
+	customer.set_order_identity(order_num, order_color, column, row)
 
 	var manager := _get_recipe_manager()
 	if manager:
@@ -235,6 +252,7 @@ func spawn_customer() -> void:
 	customer.move_to(target_pos, spawn_move_duration)
 
 	customer.served.connect(_on_customer_served)
+	customer.order_failed.connect(_on_customer_order_failed)
 	customer.left.connect(_on_customer_left)
 	customer.tree_exiting.connect(_on_customer_exiting.bind(customer))
 
@@ -285,11 +303,16 @@ func _update_column_positions(col: int) -> void:
 	_clean_column(col)
 	for i in range(column_queues[col].size()):
 		var cust: Customer = column_queues[col][i]
+		cust.set_queue_position(i)
 		var new_target = get_spot_position(col, i)
 		cust.move_to(new_target)
 
 func _on_customer_served(customer: Customer) -> void:
 	_remove_customer(customer)
+
+func _on_customer_order_failed(_customer: Customer) -> void:
+	var target_interval := spawn_interval if _has_spawned_first else FIRST_SPAWN_DELAY
+	spawn_timer = maxf(spawn_timer, maxf(target_interval - 5.0, 0.0))
 
 func _on_customer_left(customer: Customer) -> void:
 	_remove_customer(customer)
@@ -303,9 +326,8 @@ func _get_recipe_manager() -> RecipeManager:
 	return get_parent().get_node_or_null("RecipeManager")
 
 func end_game(player_name: String = "") -> void:
-	var manager := _get_recipe_manager()
-	var final_score: int = manager.score if manager else 0
-	Record_Manager.register_score(player_name, final_score)
+	var final_score: int = _get_current_score()
+	Record_Manager.register_score(player_name, final_score, elapsed_time, _get_completed_orders())
 
 static func resolve_food_model_path(food_type: String, last_state: String, is_cut: bool, is_cooked: bool) -> String:
 	if not FOOD_MODEL_PATHS.has(food_type):

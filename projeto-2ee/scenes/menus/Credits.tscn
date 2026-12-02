@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://q5ndvtstckl6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_f6wxy"]
-line_spacing = 5.0
-font_color = Color(0, 0, 0, 1)
-stacked_outline_count = 1
-stacked_outline_0/size = 1
+line_spacing = 8.0
+font_size = 18
+font_color = Color(0.2, 0.12, 0.06, 1)
 
 [node name="Credits" type="Control" unique_id=1864077177]
 layout_mode = 3
@@ -16,8 +15,10 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1052255855]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 573.0
+offset_top = 113.0
+offset_right = 663.0
+offset_bottom = 151.0
 
 [node name="Voltar" type="Button" parent="VBoxContainer" unique_id=1177081344]
 layout_mode = 2
