@@ -1,5 +1,6 @@
 extends Control
 func _ready() -> void:
+	SoundManager.play_menu_music()
 	$HBoxContainer/Iniciar.grab_focus()
 	$Credits.hide()
 	$Opcoes.hide()

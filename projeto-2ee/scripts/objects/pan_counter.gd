@@ -11,7 +11,9 @@ func interact(player: CharacterBody3D) -> void:
 
 func _cook() -> void:
 	is_cooking = true
+	SoundManager.start_frying()
 	await get_tree().create_timer(cook_time).timeout
 	if current_item and current_item.has_method("cook"):
 		current_item.cook()
 	is_cooking = false
+	SoundManager.stop_frying()

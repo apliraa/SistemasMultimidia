@@ -19,6 +19,7 @@ func place_item(item: Node3D) -> void:
 	hold_point.add_child(item)
 	item.position = Vector3.ZERO
 	item.rotation = Vector3.ZERO
+	SoundManager.play_drop_item()
 
 func take_item() -> Node3D:
 	var item = current_item

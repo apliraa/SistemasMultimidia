@@ -1,6 +1,9 @@
 extends CharacterBody3D
 
 const SPEED = 5.0
+const MAX_STARS = 5
+
+signal stars_changed(current_stars: int, max_stars: int)
 
 @onready var hold_point: Marker3D = $HoldPoint
 @onready var interaction_ray: RayCast3D = $InteractionRay
@@ -8,8 +11,10 @@ const SPEED = 5.0
 
 var held_item: Node3D = null
 var is_busy: bool = false
+var stars: int = MAX_STARS
 
-#func _ready() -> void:
+func _ready() -> void:
+	add_to_group("player")
 
 func _physics_process(delta: float) -> void:
 	if is_busy:
@@ -108,6 +113,7 @@ func hold_item(item: Node3D) -> void:
 	hold_point.add_child(item)
 	item.position = Vector3.ZERO
 	item.rotation = Vector3.ZERO
+	SoundManager.play_pickup_item()
 
 func drop_item() -> Node3D:
 	var item = held_item
@@ -128,3 +134,17 @@ func drop_item_in_front() -> void:
 		drop_pos.y = 0.7 # No chão
 		item.global_position = drop_pos
 		item.rotation = Vector3.ZERO
+		SoundManager.play_drop_item()
+
+func lose_star() -> void:
+	set_stars(stars - 1)
+
+func gain_star() -> void:
+	set_stars(stars + 1)
+
+func set_stars(value: int) -> void:
+	var clamped := clampi(value, 0, MAX_STARS)
+	if clamped == stars:
+		return
+	stars = clamped
+	stars_changed.emit(stars, MAX_STARS)

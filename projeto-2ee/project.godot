@@ -20,6 +20,7 @@ config/icon="res://assets/icon.svg"
 ShaderGlobal="*uid://dl12y7ch0fhaw"
 SaveManager="*res://scripts/save_manager.gd"
 Record_Manager="*res://scripts/record_manager.gd"
+SoundManager="*res://scripts/sound_manager.gd"
 
 [display]
 

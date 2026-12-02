@@ -21,3 +21,4 @@ func interact(player: CharacterBody3D) -> void:
 	if held is FoodItem and DishRecipes.is_ingredient_ready_for_dish(held):
 		current_item.add_ingredient(held)
 		player.drop_item().queue_free()
+		SoundManager.play_drop_item()

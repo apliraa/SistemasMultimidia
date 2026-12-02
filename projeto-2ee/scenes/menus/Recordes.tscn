@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://cprdedjua4do2"]
 
+[ext_resource type="Script" path="res://scripts/menus/recordes.gd" id="1_recordes"]
+
 [node name="Recordes" type="Control" unique_id=988872835]
 layout_mode = 3
 anchors_preset = 15
@@ -7,6 +9,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_recordes")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=298897762]
 layout_mode = 0
@@ -16,3 +19,31 @@ offset_bottom = 40.0
 [node name="Voltar" type="Button" parent="VBoxContainer" unique_id=530031547]
 layout_mode = 2
 text = "Voltar"
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 540.0
+offset_top = 255.0
+offset_right = 1120.0
+offset_bottom = 620.0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 14
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 14
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TitleLabel" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Recordes"
+horizontal_alignment = 1
+
+[node name="RecordsList" type="VBoxContainer" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 6

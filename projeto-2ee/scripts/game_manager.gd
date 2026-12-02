@@ -36,16 +36,16 @@ const FOOD_MODEL_PATHS := {
 
 const DIFFICULTY_SETTINGS := {
 	"facil": {
-		"spawn_interval": 10.0,
-		"order_duration": 35.0
+		"spawn_interval": 30.0,
+		"order_duration": 105.0
 	},
 	"medio": {
-		"spawn_interval": 7.0,
-		"order_duration": 25.0
+		"spawn_interval": 21.0,
+		"order_duration": 75.0
 	},
 	"dificil": {
-		"spawn_interval": 4.5,
-		"order_duration": 18.0
+		"spawn_interval": 13.5,
+		"order_duration": 54.0
 	}
 }
 
@@ -57,7 +57,7 @@ const DIFFICULTY_SETTINGS := {
 ]
 @export var recipe_manager: RecipeManager
 @export var spot_nodes: Array[Node3D] = []
-@export var spawn_interval: float = 10.0
+@export var spawn_interval: float = 30.0
 @export var spawn_offset_z: float = 10.0
 @export var spawn_move_duration: float = 2.5
 @export var row_spacing: float = 1.5
@@ -76,13 +76,20 @@ var spot_base_positions: Array[Vector3] = [
 	Vector3(7.5, 1.5, -2.5)
 ]
 
+const FIRST_SPAWN_DELAY: float = 5.0
+const GAME_OVER_SCENE: PackedScene = preload("res://scenes/menus/game_over.tscn")
+
 var spawn_timer: float = 0.0
+var _has_spawned_first: bool = false
+var elapsed_time: float = 0.0
+var _is_game_over: bool = false
 var current_order_index: int = 0
 var current_difficulty: String = "facil"
 var _model_bag: Array[int] = []
 var _last_model_index: int = -1
 
 func _ready() -> void:
+	SoundManager.play_gameplay_music()
 	if not spot_nodes.is_empty():
 		spot_base_positions.clear()
 		column_queues.clear()
@@ -91,13 +98,50 @@ func _ready() -> void:
 				spot_base_positions.append(spot.global_position + Vector3(0.0, customer_y_offset, 0.0))
 				column_queues.append([])
 	_update_difficulty()
+	call_deferred("_connect_player_stars")
 
 func _process(delta: float) -> void:
+	if _is_game_over:
+		return
+	elapsed_time += delta
 	_update_difficulty()
+	var target_interval := spawn_interval if _has_spawned_first else FIRST_SPAWN_DELAY
 	spawn_timer += delta
-	if spawn_timer >= spawn_interval:
+	if spawn_timer >= target_interval:
 		spawn_timer = 0.0
+		_has_spawned_first = true
 		spawn_customer()
+
+func _connect_player_stars() -> void:
+	var player := get_tree().get_first_node_in_group("player")
+	if player and player.has_signal("stars_changed"):
+		if not player.stars_changed.is_connected(_on_player_stars_changed):
+			player.stars_changed.connect(_on_player_stars_changed)
+		if "stars" in player and int(player.stars) <= 0:
+			trigger_game_over()
+
+func _on_player_stars_changed(current_stars: int, _max_stars: int) -> void:
+	if current_stars <= 0:
+		trigger_game_over()
+
+func trigger_game_over() -> void:
+	if _is_game_over:
+		return
+	_is_game_over = true
+	SoundManager.stop_all_music()
+	SoundManager.play_order_lost()
+
+	var pause_menu := get_parent().get_node_or_null("PauseMenu")
+	if pause_menu:
+		pause_menu.hide()
+		pause_menu.process_mode = Node.PROCESS_MODE_DISABLED
+
+	var game_over := GAME_OVER_SCENE.instantiate()
+	get_parent().add_child(game_over)
+	if game_over.has_method("setup"):
+		game_over.setup(_get_current_score(), elapsed_time)
+
+	get_tree().paused = true
 
 func _get_current_score() -> int:
 	var manager := _get_recipe_manager()
@@ -106,9 +150,9 @@ func _get_current_score() -> int:
 func _update_difficulty() -> void:
 	var score := _get_current_score()
 	var next_diff := "facil"
-	if score >= 1000:
+	if score >= 50000:
 		next_diff = "dificil"
-	elif score >= 500:
+	elif score >= 30000:
 		next_diff = "medio"
 
 	current_difficulty = next_diff
@@ -120,11 +164,11 @@ func _update_difficulty() -> void:
 
 func _get_filling_bounds() -> Vector2i:
 	var score := _get_current_score()
-	if score >= 1000:
+	if score >= 50000:
 		return Vector2i(3, 5)
-	if score >= 500:
+	if score >= 30000:
 		return Vector2i(2, 4)
-	if score >= 200:
+	if score >= 10000:
 		return Vector2i(2, 3)
 	return Vector2i(1, 2)
 

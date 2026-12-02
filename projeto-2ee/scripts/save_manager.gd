@@ -25,6 +25,7 @@ func load_records() -> Array[Dictionary]:
 			if entry is Dictionary:
 				result.append({
 					"name": str(entry.get("name", "AAAAA")),
-					"score": int(entry.get("score", 0))
+					"score": int(entry.get("score", 0)),
+					"time": float(entry.get("time", 0.0))
 				})
 	return result

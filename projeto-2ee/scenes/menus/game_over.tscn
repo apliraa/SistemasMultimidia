@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cxgameover01"]
+
+[ext_resource type="Script" path="res://scripts/menus/game_over.gd" id="1_gameover"]
+
+[node name="GameOver" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("1_gameover")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.1, 0.07, 0.05, 0.88)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Root/CenterContainer"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="GameOverLabel" type="Label" parent="Root/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.96, 0.88, 0.72, 1)
+theme_override_font_sizes/font_size = 56
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="StatsRow" type="HBoxContainer" parent="Root/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="NameInput" type="LineEdit" parent="Root/CenterContainer/VBoxContainer/StatsRow"]
+custom_minimum_size = Vector2(220, 42)
+layout_mode = 2
+placeholder_text = "Digite seu nome"
+max_length = 20
+
+[node name="ScoreLabel" type="Label" parent="Root/CenterContainer/VBoxContainer/StatsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.78, 1)
+theme_override_font_sizes/font_size = 24
+text = "Score: 0"
+vertical_alignment = 1
+
+[node name="TimeLabel" type="Label" parent="Root/CenterContainer/VBoxContainer/StatsRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.92, 0.78, 1)
+theme_override_font_sizes/font_size = 24
+text = "Tempo na cozinha: 00:00"
+vertical_alignment = 1
+
+[node name="ButtonsRow" type="HBoxContainer" parent="Root/CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="MenuButton" type="Button" parent="Root/CenterContainer/VBoxContainer/ButtonsRow"]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+text = "Menu Principal"
+
+[node name="RestartButton" type="Button" parent="Root/CenterContainer/VBoxContainer/ButtonsRow"]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+text = "Jogar Novamente"
+
+[connection signal="text_submitted" from="Root/CenterContainer/VBoxContainer/StatsRow/NameInput" to="." method="_on_name_input_text_submitted"]
+[connection signal="pressed" from="Root/CenterContainer/VBoxContainer/ButtonsRow/MenuButton" to="." method="_on_menu_button_pressed"]
+[connection signal="pressed" from="Root/CenterContainer/VBoxContainer/ButtonsRow/RestartButton" to="." method="_on_restart_button_pressed"]
