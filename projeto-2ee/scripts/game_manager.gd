@@ -1,13 +1,70 @@
 class_name GameManager
 extends Node
 
+const FOOD_MODEL_PATHS := {
+	"tomate": {
+		"raw": "res://assets/assets-cenário/hamburgueria/itens/tomate.glb",
+		"cut": "res://assets/assets-cenário/hamburgueria/itens/tomate_cortado.glb"
+	},
+	"alface": {
+		"raw": "res://assets/assets-cenário/hamburgueria/itens/alface.glb",
+		"cut": "res://assets/assets-cenário/hamburgueria/itens/alface_cortada.glb"
+	},
+	"picles": {
+		"raw": "res://assets/assets-cenário/hamburgueria/itens/picles.glb",
+		"cut": "res://assets/assets-cenário/hamburgueria/itens/picles_cortado.glb"
+	},
+	"ovo": {
+		"raw": "res://assets/assets-cenário/hamburgueria/itens/ovo.glb",
+		"cooked": "res://assets/assets-cenário/hamburgueria/itens/ovo_frito.glb"
+	},
+	"bacon": {
+		"raw": "res://assets/assets-cenário/hamburgueria/itens/bacon_cru.glb",
+		"cooked": "res://assets/assets-cenário/hamburgueria/itens/bacon_frito.glb"
+	},
+	"carne": {
+		"raw": "res://assets/assets-cenário/hamburgueria/itens/hamburguer_cru.glb",
+		"cooked": "res://assets/assets-cenário/hamburgueria/itens/hamburguer_pronto.glb"
+	},
+	"pao": {
+		"raw": "res://assets/assets-cenário/hamburgueria/itens/pao.glb"
+	},
+	"prato": {
+		"raw": "res://assets/assets-cenário/hamburgueria/itens/prato.glb"
+	}
+}
+
+const DIFFICULTY_SETTINGS := {
+	"facil": {
+		"spawn_interval": 10.0,
+		"order_duration": 35.0
+	},
+	"medio": {
+		"spawn_interval": 7.0,
+		"order_duration": 25.0
+	},
+	"dificil": {
+		"spawn_interval": 4.5,
+		"order_duration": 18.0
+	}
+}
+
 @export var customer_scene: PackedScene = preload("res://scenes/actors/customer.tscn")
+@export var customer_models: Array[PackedScene] = [
+	preload("res://assets/assets-personagens/ClienteMulher.glb"),
+	preload("res://assets/assets-personagens/ClienteBone.glb"),
+	preload("res://assets/assets-personagens/ClienteSenhor.glb")
+]
 @export var recipe_manager: RecipeManager
+@export var spot_nodes: Array[Node3D] = []
 @export var spawn_interval: float = 10.0
 @export var spawn_offset_z: float = 10.0
+@export var spawn_move_duration: float = 2.5
+@export var row_spacing: float = 1.5
+@export var queue_direction_z: float = -1.0
+@export var customer_y_offset: float = 0.99
+@export var max_per_column: int = 5
 @export var dish_order_list: Array[String] = []
-
-const MAX_PER_COLUMN: int = 5
 
 var active_customers: Array[Customer] = []
 var column_queues = [[], [], []]
@@ -21,27 +78,82 @@ var spot_base_positions: Array[Vector3] = [
 
 var spawn_timer: float = 0.0
 var current_order_index: int = 0
+var current_difficulty: String = "facil"
+var _model_bag: Array[int] = []
+var _last_model_index: int = -1
+
+func _ready() -> void:
+	if not spot_nodes.is_empty():
+		spot_base_positions.clear()
+		column_queues.clear()
+		for spot in spot_nodes:
+			if spot:
+				spot_base_positions.append(spot.global_position + Vector3(0.0, customer_y_offset, 0.0))
+				column_queues.append([])
+	_update_difficulty()
 
 func _process(delta: float) -> void:
+	_update_difficulty()
 	spawn_timer += delta
 	if spawn_timer >= spawn_interval:
 		spawn_timer = 0.0
 		spawn_customer()
 
+func _get_current_score() -> int:
+	var manager := _get_recipe_manager()
+	return manager.score if manager else 0
+
+func _update_difficulty() -> void:
+	var score := _get_current_score()
+	var next_diff := "facil"
+	if score >= 1000:
+		next_diff = "dificil"
+	elif score >= 500:
+		next_diff = "medio"
+
+	current_difficulty = next_diff
+	var cfg: Dictionary = DIFFICULTY_SETTINGS[current_difficulty]
+	spawn_interval = cfg["spawn_interval"]
+	var manager := _get_recipe_manager()
+	if manager:
+		manager.order_duration = cfg["order_duration"]
+
+func _get_filling_bounds() -> Vector2i:
+	var score := _get_current_score()
+	if score >= 1000:
+		return Vector2i(3, 5)
+	if score >= 500:
+		return Vector2i(2, 4)
+	if score >= 200:
+		return Vector2i(2, 3)
+	return Vector2i(1, 2)
+
 func get_available_column() -> int:
+	if column_queues.is_empty():
+		return -1
+	_clean_column(0)
 	var min_len = column_queues[0].size()
 	var min_idx = 0
 	for i in range(1, column_queues.size()):
+		_clean_column(i)
 		if column_queues[i].size() < min_len:
 			min_len = column_queues[i].size()
 			min_idx = i
-	if min_len >= MAX_PER_COLUMN:
+	if min_len >= max_per_column:
 		return -1
 	return min_idx
 
+func get_front_customer(col: int) -> Customer:
+	if col < 0 or col >= column_queues.size():
+		return null
+	_clean_column(col)
+	if column_queues[col].is_empty():
+		return null
+	return column_queues[col][0]
+
 func get_spot_position(col: int, row: int) -> Vector3:
 	var base_pos = spot_base_positions[col]
-	return Vector3(base_pos.x, base_pos.y, base_pos.z - (row * 1.5))
+	return Vector3(base_pos.x, base_pos.y, base_pos.z + (row * row_spacing * queue_direction_z))
 
 func spawn_customer() -> void:
 	var column = get_available_column()
@@ -49,13 +161,21 @@ func spawn_customer() -> void:
 		return
 	var row = column_queues[column].size()
 	var target_pos = get_spot_position(column, row)
-	var spawn_pos = Vector3(target_pos.x, target_pos.y, target_pos.z - spawn_offset_z)
+	var spawn_pos = Vector3(target_pos.x, target_pos.y, target_pos.z + (spawn_offset_z * queue_direction_z))
 
 	var customer: Customer = customer_scene.instantiate()
+	customer.leave_offset = Vector3(0.0, 0.0, spawn_offset_z * queue_direction_z)
+	var chosen_model := _pick_next_model()
+	if chosen_model:
+		var facing_yaw := PI if queue_direction_z > 0.0 else 0.0
+		customer.set_model(chosen_model, facing_yaw)
 	var dish: String = ""
 	if not dish_order_list.is_empty():
 		dish = dish_order_list[current_order_index]
 		current_order_index = (current_order_index + 1) % dish_order_list.size()
+	else:
+		var bounds := _get_filling_bounds()
+		dish = DishRecipes.generate_random_sandwich(bounds.x, bounds.y)
 	customer.set_dish_name(dish)
 
 	var manager := _get_recipe_manager()
@@ -68,10 +188,32 @@ func spawn_customer() -> void:
 
 	get_parent().add_child(customer)
 	customer.global_position = spawn_pos
-	customer.move_to(target_pos)
+	customer.move_to(target_pos, spawn_move_duration)
 
 	customer.served.connect(_on_customer_served)
+	customer.left.connect(_on_customer_left)
 	customer.tree_exiting.connect(_on_customer_exiting.bind(customer))
+
+func _pick_next_model() -> PackedScene:
+	if customer_models.is_empty():
+		return null
+	if customer_models.size() == 1:
+		return customer_models[0]
+
+	if _model_bag.is_empty():
+		for i in range(customer_models.size()):
+			_model_bag.append(i)
+		_model_bag.shuffle()
+		# Avoid repeating the same model back-to-back across bag refills.
+		if _model_bag[0] == _last_model_index:
+			var swap_idx := randi_range(1, _model_bag.size() - 1)
+			var tmp := _model_bag[0]
+			_model_bag[0] = _model_bag[swap_idx]
+			_model_bag[swap_idx] = tmp
+
+	var model_idx: int = _model_bag.pop_front()
+	_last_model_index = model_idx
+	return customer_models[model_idx]
 
 func _remove_customer(customer: Customer) -> void:
 	if not active_customers.has(customer):
@@ -86,13 +228,26 @@ func _remove_customer(customer: Customer) -> void:
 		column_queues[col].remove_at(idx)
 		_update_column_positions(col)
 
+func _clean_column(col: int) -> void:
+	var queue: Array = column_queues[col]
+	for i in range(queue.size() - 1, -1, -1):
+		var cust: Variant = queue[i]
+		if not is_instance_valid(cust):
+			queue.remove_at(i)
+			active_customers.erase(cust)
+			customer_to_column.erase(cust)
+
 func _update_column_positions(col: int) -> void:
+	_clean_column(col)
 	for i in range(column_queues[col].size()):
-		var cust = column_queues[col][i]
+		var cust: Customer = column_queues[col][i]
 		var new_target = get_spot_position(col, i)
 		cust.move_to(new_target)
 
 func _on_customer_served(customer: Customer) -> void:
+	_remove_customer(customer)
+
+func _on_customer_left(customer: Customer) -> void:
 	_remove_customer(customer)
 
 func _on_customer_exiting(customer: Customer) -> void:
@@ -107,3 +262,18 @@ func end_game(player_name: String = "") -> void:
 	var manager := _get_recipe_manager()
 	var final_score: int = manager.score if manager else 0
 	Record_Manager.register_score(player_name, final_score)
+
+static func resolve_food_model_path(food_type: String, last_state: String, is_cut: bool, is_cooked: bool) -> String:
+	if not FOOD_MODEL_PATHS.has(food_type):
+		return ""
+
+	var states: Dictionary = FOOD_MODEL_PATHS[food_type]
+	if is_cut and is_cooked and states.has("cut_cooked"):
+		return states["cut_cooked"]
+	if not last_state.is_empty() and states.has(last_state):
+		return states[last_state]
+	if is_cut and states.has("cut"):
+		return states["cut"]
+	if is_cooked and states.has("cooked"):
+		return states["cooked"]
+	return states.get("raw", "")

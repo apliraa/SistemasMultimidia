@@ -19,7 +19,7 @@ func _physics_process(delta: float) -> void:
 		velocity += get_gravity() * delta
 
 	var input_dir := Input.get_vector("left", "right", "up", "down")
-	var direction := Vector3(input_dir.x, 0, input_dir.y).normalized()
+	var direction := _get_camera_relative_direction(input_dir)
 	
 	if direction:
 		velocity.x = direction.x * SPEED
@@ -31,6 +31,21 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, 0, SPEED)
 
 	move_and_slide()
+
+func _get_camera_relative_direction(input_dir: Vector2) -> Vector3:
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return Vector3(input_dir.x, 0, input_dir.y).normalized()
+
+	var cam_right := cam.global_transform.basis.x
+	cam_right.y = 0.0
+	cam_right = cam_right.normalized()
+
+	var cam_forward := -cam.global_transform.basis.z
+	cam_forward.y = 0.0
+	cam_forward = cam_forward.normalized()
+
+	return (cam_right * input_dir.x + cam_forward * (-input_dir.y)).normalized()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if is_busy:
@@ -49,12 +64,24 @@ func get_target() -> Node:
 
 #Utiliza a área 3d caso o raycast dê errado
 	if interaction_area:
+		var best_target: Node = null
+		var best_dist := INF
+		var ref_pos := interaction_area.global_position
+
 		for body in interaction_area.get_overlapping_bodies():
 			if body != self and body != held_item and body.has_method("interact"):
-				return body
+				var dist := ref_pos.distance_squared_to(body.global_position)
+				if dist < best_dist:
+					best_dist = dist
+					best_target = body
 		for area in interaction_area.get_overlapping_areas():
 			if area != self and area != held_item and area.has_method("interact"):
-				return area
+				var dist := ref_pos.distance_squared_to(area.global_position)
+				if dist < best_dist:
+					best_dist = dist
+					best_target = area
+		if best_target:
+			return best_target
 
 	return null
 

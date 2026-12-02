@@ -41,12 +41,16 @@
 [ext_resource type="PackedScene" uid="uid://bswih5xtgshir" path="res://assets/assets-cenário/bancada_ingrediente.glb" id="39_1q56o"]
 [ext_resource type="PackedScene" uid="uid://lhsgda0crt0w" path="res://assets/assets-cenário/hamburgueria/itens/faca.glb" id="40_4406l"]
 [ext_resource type="PackedScene" uid="uid://bruavkc3bwx0a" path="res://scenes/actors/player.tscn" id="41_voaqx"]
-[ext_resource type="PackedScene" uid="uid://dgq10d5kl7d63" path="res://assets/assets-personagens/ClienteMulher.glb" id="42_qrk8e"]
-[ext_resource type="PackedScene" uid="uid://c0dm4w61qlrqv" path="res://assets/assets-personagens/ClienteBone.glb" id="43_u3che"]
-[ext_resource type="PackedScene" uid="uid://d138g6kpycya6" path="res://assets/assets-personagens/ClienteSenhor.glb" id="44_v0idr"]
 [ext_resource type="PackedScene" uid="uid://cxrecipemgr01" path="res://scenes/menus/recipe_manager.tscn" id="45_x0u2r"]
 [ext_resource type="PackedScene" uid="uid://cxpausemenu01" path="res://scenes/menus/pause_menu.tscn" id="46_m3bol"]
 [ext_resource type="PackedScene" uid="uid://bjjomcimsctyk" path="res://scenes/menus/FatosPeriodicos.tscn" id="47_20au6"]
+[ext_resource type="Script" path="res://scripts/objects/crate.gd" id="48_crate"]
+[ext_resource type="PackedScene" uid="uid://cxitemfood001" path="res://scenes/objects/food_item.tscn" id="49_food"]
+[ext_resource type="Script" path="res://scripts/objects/cutting_counter.gd" id="50_cut"]
+[ext_resource type="Script" path="res://scripts/objects/pan_counter.gd" id="51_pan"]
+[ext_resource type="Script" path="res://scripts/objects/counter.gd" id="52_counter"]
+[ext_resource type="Script" path="res://scripts/objects/delivery_counter.gd" id="53_delivery"]
+[ext_resource type="Script" path="res://scripts/objects/assembly_counter.gd" id="54_assembly"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_balcao"]
 size = Vector3(13.19, 1, 0.82)
@@ -78,11 +82,32 @@ size = Vector3(3.68, 1, 0.82)
 [sub_resource type="BoxShape3D" id="BoxShape3D_ingrediente"]
 size = Vector3(2.48, 1, 0.82)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_spot"]
+albedo_color = Color(0.18, 0.55, 0.95, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_spot"]
+material = SubResource("StandardMaterial3D_spot")
+size = Vector3(1.2, 0.02, 1.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_crate_small"]
+size = Vector3(0.9, 0.8, 0.9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_station_top"]
+size = Vector3(1.1, 0.8, 1.0)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_delivery"]
+size = Vector3(1.6, 1.2, 1.2)
+
 [node name="CozinhaHamburgueria" type="Node3D" unique_id=1100610386]
 
-[node name="GameManager" type="Node" parent="." unique_id=601839122 node_paths=PackedStringArray("recipe_manager")]
+[node name="GameManager" type="Node" parent="." unique_id=601839122 node_paths=PackedStringArray("recipe_manager", "spot_nodes")]
 script = ExtResource("1_e3l66")
 recipe_manager = NodePath("../RecipeManager")
+spot_nodes = [NodePath("../SpotSquare1"), NodePath("../SpotSquare2"), NodePath("../SpotSquare3")]
+spawn_offset_z = 22.0
+row_spacing = 0.9
+queue_direction_z = 1.0
+max_per_column = 4
 
 [node name="Parque" parent="." unique_id=321339895 instance=ExtResource("2_rujum")]
 
@@ -160,6 +185,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.43, -0.236, 0)
 [node name="Entrega" type="Marker3D" parent="Filas/Fila1" unique_id=1961813101]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 9)
 
+[node name="DeliveryCounter" type="StaticBody3D" parent="Filas/Fila1" unique_id=1961813102 node_paths=PackedStringArray("game_manager")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 9)
+script = ExtResource("53_delivery")
+queue_index = 0
+game_manager = NodePath("../../../GameManager")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Filas/Fila1/DeliveryCounter" unique_id=1961813103]
+shape = SubResource("BoxShape3D_delivery")
+
 [node name="Chef" type="Marker3D" parent="Filas/Fila1" unique_id=471051499]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.2)
 
@@ -180,6 +214,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.43, -0.236, 0)
 
 [node name="Entrega" type="Marker3D" parent="Filas/Fila2" unique_id=164493904]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 9)
+
+[node name="DeliveryCounter" type="StaticBody3D" parent="Filas/Fila2" unique_id=164493905 node_paths=PackedStringArray("game_manager")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 9)
+script = ExtResource("53_delivery")
+queue_index = 1
+game_manager = NodePath("../../../GameManager")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Filas/Fila2/DeliveryCounter" unique_id=164493906]
+shape = SubResource("BoxShape3D_delivery")
 
 [node name="Chef" type="Marker3D" parent="Filas/Fila2" unique_id=1396118952]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.2)
@@ -202,6 +245,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.43, -0.236, 0)
 [node name="Entrega" type="Marker3D" parent="Filas/Fila3" unique_id=1590208691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 9)
 
+[node name="DeliveryCounter" type="StaticBody3D" parent="Filas/Fila3" unique_id=1590208692 node_paths=PackedStringArray("game_manager")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 9)
+script = ExtResource("53_delivery")
+queue_index = 2
+game_manager = NodePath("../../../GameManager")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Filas/Fila3/DeliveryCounter" unique_id=1590208693]
+shape = SubResource("BoxShape3D_delivery")
+
 [node name="Chef" type="Marker3D" parent="Filas/Fila3" unique_id=1590946779]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 8.2)
 
@@ -223,10 +275,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.65)
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.59, -0.236, 5.6)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/chapa" unique_id=482395467]
+script = ExtResource("51_pan")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cozinha/chapa/StaticBody3D" unique_id=1031351546]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_chapa")
+
+[node name="HoldPoint" type="Marker3D" parent="Cozinha/chapa/StaticBody3D" unique_id=482395468]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="placa_hamburguer" parent="Cozinha" unique_id=188598035 instance=ExtResource("8_k27ww")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 15.62, 0.714, 6.4)
@@ -249,11 +305,27 @@ transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.45, -0.236, 6.7)
 [node name="pilha_pratos" parent="Cozinha" unique_id=959248312 instance=ExtResource("12_xgjsh")]
 transform = Transform3D(0, 0, -1.2, 0, 1.2, 0, 1.2, 0, 0, 3.3, 0.764, 2.84)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/pilha_pratos" unique_id=959248313]
+script = ExtResource("48_crate")
+item_scene = ExtResource("49_food")
+food_type = "prato"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cozinha/pilha_pratos/StaticBody3D" unique_id=959248314]
+shape = SubResource("BoxShape3D_crate_small")
+
 [node name="placa_pratos" parent="Cozinha" unique_id=77740228 instance=ExtResource("13_yo2m4")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 3.2, 0.764, 2.25)
 
 [node name="caixa_pao" parent="Cozinha" unique_id=1961816196 instance=ExtResource("14_2q1cb")]
 transform = Transform3D(0, 0, -1.2, 0, 1.2, 0, 1.2, 0, 0, 3.3, 0.764, 3.96)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/caixa_pao" unique_id=1961816197]
+script = ExtResource("48_crate")
+item_scene = ExtResource("49_food")
+food_type = "pao"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cozinha/caixa_pao/StaticBody3D" unique_id=1961816198]
+shape = SubResource("BoxShape3D_crate_small")
 
 [node name="placa_pao" parent="Cozinha" unique_id=331811546 instance=ExtResource("15_2t7sg")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 3.2, 0.764, 3.34)
@@ -279,17 +351,44 @@ shape = SubResource("BoxShape3D_montagem")
 [node name="tabua_corte" parent="Cozinha" unique_id=1127958604 instance=ExtResource("18_n6dlm")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 11.6, 0.477, 4.4)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/tabua_corte" unique_id=1127958605]
+script = ExtResource("50_cut")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cozinha/tabua_corte/StaticBody3D" unique_id=1127958606]
+shape = SubResource("BoxShape3D_station_top")
+
+[node name="HoldPoint" type="Marker3D" parent="Cozinha/tabua_corte/StaticBody3D" unique_id=1127958607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+
 [node name="placa_corte" parent="Cozinha" unique_id=998900758 instance=ExtResource("19_c6dgh")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 12.3, 0.477, 4.35)
 
 [node name="espaco_montagem1" parent="Cozinha" unique_id=394523562 instance=ExtResource("20_s3qml")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 9.6, 0.477, 4.4)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/espaco_montagem1" unique_id=394523563]
+script = ExtResource("54_assembly")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cozinha/espaco_montagem1/StaticBody3D" unique_id=394523564]
+shape = SubResource("BoxShape3D_station_top")
+
+[node name="HoldPoint" type="Marker3D" parent="Cozinha/espaco_montagem1/StaticBody3D" unique_id=394523565]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+
 [node name="placa_montagem1" parent="Cozinha" unique_id=1841871068 instance=ExtResource("21_rkqin")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 10.25, 0.477, 4.35)
 
 [node name="espaco_montagem2" parent="Cozinha" unique_id=1458654269 instance=ExtResource("20_s3qml")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 7.6, 0.477, 4.4)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/espaco_montagem2" unique_id=1458654270]
+script = ExtResource("54_assembly")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cozinha/espaco_montagem2/StaticBody3D" unique_id=1458654271]
+shape = SubResource("BoxShape3D_station_top")
+
+[node name="HoldPoint" type="Marker3D" parent="Cozinha/espaco_montagem2/StaticBody3D" unique_id=1458654272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
 
 [node name="placa_montagem2" parent="Cozinha" unique_id=923315039 instance=ExtResource("21_rkqin")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 8.25, 0.477, 4.35)
@@ -324,17 +423,41 @@ shape = SubResource("BoxShape3D_lateral")
 [node name="caixa_tomate" parent="Cozinha" unique_id=1223060922 instance=ExtResource("23_qsq6p")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 12.05, 0.764, 1)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/caixa_tomate" unique_id=1223060923]
+script = ExtResource("48_crate")
+item_scene = ExtResource("49_food")
+food_type = "tomate"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cozinha/caixa_tomate/StaticBody3D" unique_id=1223060924]
+shape = SubResource("BoxShape3D_crate_small")
+
 [node name="placa_tomate" parent="Cozinha" unique_id=1644221428 instance=ExtResource("24_8ecah")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 12.85, 0.764, 1.2)
 
 [node name="caixa_alface" parent="Cozinha" unique_id=171628174 instance=ExtResource("25_v78li")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 9.279, 0.764, 1)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/caixa_alface" unique_id=171628175]
+script = ExtResource("48_crate")
+item_scene = ExtResource("49_food")
+food_type = "alface"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cozinha/caixa_alface/StaticBody3D" unique_id=171628176]
+shape = SubResource("BoxShape3D_crate_small")
+
 [node name="placa_alface" parent="Cozinha" unique_id=1220086056 instance=ExtResource("26_uljof")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 10.079, 0.764, 1.2)
 
 [node name="caixa_picles" parent="Cozinha" unique_id=1863242473 instance=ExtResource("27_a73c2")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 6.51, 0.764, 1)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/caixa_picles" unique_id=1863242474]
+script = ExtResource("48_crate")
+item_scene = ExtResource("49_food")
+food_type = "picles"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cozinha/caixa_picles/StaticBody3D" unique_id=1863242475]
+shape = SubResource("BoxShape3D_crate_small")
 
 [node name="placa_picles" parent="Cozinha" unique_id=1676004164 instance=ExtResource("28_o485q")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 7.31, 0.764, 1.2)
@@ -343,10 +466,14 @@ transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 7.31, 0.764, 1.2)
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.59, -0.236, 2.4)
 
 [node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/fogao" unique_id=1360838294]
+script = ExtResource("51_pan")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Cozinha/fogao/StaticBody3D" unique_id=1545877380]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 shape = SubResource("BoxShape3D_fogao")
+
+[node name="HoldPoint" type="Marker3D" parent="Cozinha/fogao/StaticBody3D" unique_id=1360838295]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 1, 0.03)
 
 [node name="frigideira1" parent="Cozinha" unique_id=795930633 instance=ExtResource("30_5pmg0")]
 transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 15.62, 0.754, 2.82)
@@ -369,17 +496,41 @@ shape = SubResource("BoxShape3D_proteinas")
 [node name="cesta_ovos" parent="Cozinha" unique_id=204849223 instance=ExtResource("33_es1km")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.42, 0.764, 7.95)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/cesta_ovos" unique_id=204849224]
+script = ExtResource("48_crate")
+item_scene = ExtResource("49_food")
+food_type = "ovo"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cozinha/cesta_ovos/StaticBody3D" unique_id=204849225]
+shape = SubResource("BoxShape3D_crate_small")
+
 [node name="placa_ovo" parent="Cozinha" unique_id=781932407 instance=ExtResource("34_xb46j")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 3.2, 0.764, 7.53)
 
 [node name="bandeja_bacon" parent="Cozinha" unique_id=750061445 instance=ExtResource("35_vyvro")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.42, 0.764, 6.75)
 
+[node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/bandeja_bacon" unique_id=750061446]
+script = ExtResource("48_crate")
+item_scene = ExtResource("49_food")
+food_type = "bacon"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cozinha/bandeja_bacon/StaticBody3D" unique_id=750061447]
+shape = SubResource("BoxShape3D_crate_small")
+
 [node name="placa_bacon" parent="Cozinha" unique_id=1057506373 instance=ExtResource("36_3cbck")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 3.2, 0.764, 6.33)
 
 [node name="bandeja_carne" parent="Cozinha" unique_id=811269761 instance=ExtResource("37_v1t3f")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.42, 0.764, 5.55)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Cozinha/bandeja_carne" unique_id=811269762]
+script = ExtResource("48_crate")
+item_scene = ExtResource("49_food")
+food_type = "carne"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Cozinha/bandeja_carne/StaticBody3D" unique_id=811269763]
+shape = SubResource("BoxShape3D_crate_small")
 
 [node name="placa_carne" parent="Cozinha" unique_id=3959943 instance=ExtResource("38_nnb34")]
 transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 3.2, 0.764, 5.13)
@@ -449,23 +600,20 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.3, 0, 5.55)
 [node name="Player" parent="Personagens" unique_id=633876420 instance=ExtResource("41_voaqx")]
 transform = Transform3D(-0.9997831, 0, -0.020828083, 0, 1, 0, 0.020828083, 0, -0.9997831, 9.6747465, 0, 2.5984268)
 
-[node name="Fila1_Cliente1" parent="Personagens" unique_id=1695964470 instance=ExtResource("42_qrk8e")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.43, -0.236, 9.95)
+[node name="SpotSquare1" type="MeshInstance3D" parent="." unique_id=425607508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.43, -0.226, 9.95)
+visible = false
+mesh = SubResource("BoxMesh_spot")
 
-[node name="Fila1_Cliente2" parent="Personagens" unique_id=792705030 instance=ExtResource("43_u3che")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 12.43, -0.236, 10.85)
+[node name="SpotSquare2" type="MeshInstance3D" parent="." unique_id=853491493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.43, -0.226, 9.95)
+visible = false
+mesh = SubResource("BoxMesh_spot")
 
-[node name="Fila2_Cliente1" parent="Personagens" unique_id=1219832225 instance=ExtResource("44_v0idr")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.43, -0.236, 9.95)
-
-[node name="Fila2_Cliente2" parent="Personagens" unique_id=1341297338 instance=ExtResource("42_qrk8e")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.43, -0.236, 10.85)
-
-[node name="Fila2_Cliente3" parent="Personagens" unique_id=247695482 instance=ExtResource("43_u3che")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 9.43, -0.236, 11.75)
-
-[node name="Fila3_Cliente1" parent="Personagens" unique_id=956340732 instance=ExtResource("44_v0idr")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 6.43, -0.236, 9.95)
+[node name="SpotSquare3" type="MeshInstance3D" parent="." unique_id=1766916538]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.43, -0.226, 9.95)
+visible = false
+mesh = SubResource("BoxMesh_spot")
 
 [node name="PontosItem" type="Node3D" parent="." unique_id=1913286356]
 
